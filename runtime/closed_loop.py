@@ -17,7 +17,7 @@ Run from the acr/ directory:
 
 import random
 
-from pulse_compiler import compile_pulse
+from runtime.pulse_compiler import compile_pulse
 
 
 def closed_loop_program(cell, profile, target_g, max_pulses=50, tolerance=1e-3):

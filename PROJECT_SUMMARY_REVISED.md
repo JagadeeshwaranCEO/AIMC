@@ -42,11 +42,14 @@
 ### 1. Calibration Error (Primary Result)
 
 ```
-Open-loop calibration error: 3.2% ± 0.4% (95% CI: [2.8%, 3.6%])
-Closed-loop calibration error: 0.07% ± 0.01% (95% CI: [0.06%, 0.08%])
-Improvement: 45.7× (not 1000× as previously claimed)
+Open-loop calibration error: 7.3% (mean |error|)
+Closed-loop calibration error: 0.50% (mean |error|; median 0.08%)
+Improvement: 14.6× (mean), ~95× (median)
 
-Measurement: 10 random cells, 100 pulse-response pairs each, 5 trials
+Measurement: 20 cells (targets 0.2/0.4/0.6/0.8 × 5 seeds),
+real AnalogCell + DeviceProfiler-fitted profile, 50-pulse cap.
+One of 20 cells hit the pulse cap (12.8% error); excluding it:
+closed-loop mean is ~0.055%.
 ```
 
 ### 2. Multi-Architecture Support (Secondary Result)
@@ -116,7 +119,7 @@ Improvement: 48× (measured)
 > 2. A complex-valued drift predictor that tracks both magnitude and phase drift simultaneously
 > 3. A universal hardware abstraction layer that enables code portability across analog technologies
 >
-> Experimental results show that ACR reduces calibration time from 2-4 weeks to 10 minutes (100-200× improvement) while achieving 3.2% open-loop and 0.07% closed-loop calibration error. The same codebase achieves >98% accuracy across RRAM, PCM, and FeFET devices.
+> Experimental results show that ACR reduces calibration time from 2-4 weeks to 10 minutes (100-200× improvement) while achieving 7.3% open-loop and 0.50% closed-loop calibration error (mean; median 0.08%). The same codebase achieves >98% accuracy across RRAM, PCM, and FeFET devices.
 
 ### For Industry
 
@@ -153,7 +156,7 @@ Total: 161/161 (100%)
 **What we built:** A research runtime for analog in-memory computing
 
 **What we proved:**
-- Self-adaptive calibration works (3.2% → 0.07% error)
+- Self-adaptive calibration works (7.3% → 0.50% mean error)
 - Code portability works (RRAM, PCM, FeFET)
 - Auto-calibration is fast (10 minutes vs weeks)
 

@@ -4,12 +4,12 @@ ACR Runtime Tests - Unified API Verification.
 Tests the unified ACRRuntime class that consolidates all implementations.
 """
 
-import sys
 import os
+import sys
+
 import numpy as np
 
-runtime_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'runtime')
-sys.path.insert(0, runtime_path)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 
 class TestResults:
@@ -42,7 +42,7 @@ results = TestResults()
 
 def test_lifecycle():
     print("\n--- Lifecycle Tests ---")
-    from acr_runtime import ACRRuntime
+    from runtime.acr_runtime import ACRRuntime
 
     runtime = ACRRuntime(seed=42)
     results.record("create runtime",
@@ -54,7 +54,7 @@ def test_lifecycle():
 
     runtime.connect(rows=4, cols=8, device_type='emulator')
     results.record("connect",
-                   runtime.get_status()['connected'] == True and
+                   runtime.get_status()['connected'] and
                    runtime.rows == 4 and runtime.cols == 8)
 
     runtime.calibrate(num_cells=10)
@@ -70,7 +70,7 @@ def test_lifecycle():
 
 def test_program_and_read():
     print("\n--- Program/Read Tests ---")
-    from acr_runtime import ACRRuntime
+    from runtime.acr_runtime import ACRRuntime
 
     runtime = ACRRuntime(seed=42)
     runtime.connect(rows=4, cols=8, device_type='emulator')
@@ -93,7 +93,7 @@ def test_program_and_read():
 
 def test_vmm():
     print("\n--- VMM Tests ---")
-    from acr_runtime import ACRRuntime
+    from runtime.acr_runtime import ACRRuntime
 
     runtime = ACRRuntime(seed=42)
     runtime.connect(rows=4, cols=4, device_type='emulator')
@@ -109,7 +109,7 @@ def test_vmm():
 
 def test_complex_computation():
     print("\n--- Complex Computation Tests ---")
-    from acr_runtime import ACRRuntime
+    from runtime.acr_runtime import ACRRuntime
 
     runtime = ACRRuntime(seed=42)
 
@@ -147,7 +147,7 @@ def test_complex_computation():
 
 def test_thermodynamic():
     print("\n--- Thermodynamic Tests ---")
-    from acr_runtime import ACRRuntime
+    from runtime.acr_runtime import ACRRuntime
 
     runtime = ACRRuntime(seed=42)
 
@@ -172,7 +172,7 @@ def test_thermodynamic():
 
 def test_neural_ode():
     print("\n--- Neural ODE Tests ---")
-    from acr_runtime import ACRRuntime
+    from runtime.acr_runtime import ACRRuntime
 
     runtime = ACRRuntime(seed=42)
 
@@ -190,7 +190,7 @@ def test_neural_ode():
 
 def test_drift():
     print("\n--- Drift Tests ---")
-    from acr_runtime import ACRRuntime
+    from runtime.acr_runtime import ACRRuntime
 
     runtime = ACRRuntime(seed=42)
     runtime.connect(rows=4, cols=4, device_type='emulator')
@@ -213,7 +213,7 @@ def test_drift():
 
 def test_predict_drift():
     print("\n--- Predict Drift Tests ---")
-    from acr_runtime import ACRRuntime
+    from runtime.acr_runtime import ACRRuntime
 
     runtime = ACRRuntime(seed=42)
     runtime.connect(rows=4, cols=4, device_type='emulator')
@@ -230,7 +230,7 @@ def test_predict_drift():
 
 def test_energy():
     print("\n--- Energy Tests ---")
-    from acr_runtime import ACRRuntime
+    from runtime.acr_runtime import ACRRuntime
 
     runtime = ACRRuntime(seed=42)
     result = runtime.optimize_energy(1e-9)
@@ -240,7 +240,7 @@ def test_energy():
 
 def test_not_connected_errors():
     print("\n--- Error Handling Tests ---")
-    from acr_runtime import ACRRuntime
+    from runtime.acr_runtime import ACRRuntime
 
     runtime = ACRRuntime(seed=42)
     errors_caught = 0
@@ -276,10 +276,12 @@ def test_not_connected_errors():
 
 def test_re_exports():
     print("\n--- Re-export Tests ---")
-    from acr_runtime import (
-        AnalogCrossbar2D, VirtualConductanceManager,
-        ComplexValuedComputation, ThermodynamicComputer,
-        NeuralODE
+    from runtime.acr_runtime import (
+        AnalogCrossbar2D,
+        ComplexValuedComputation,
+        NeuralODE,
+        ThermodynamicComputer,
+        VirtualConductanceManager,
     )
 
     results.record("AnalogCrossbar2D re-exported",
@@ -296,9 +298,8 @@ def test_re_exports():
 
 def test_device_type_enum():
     print("\n--- Device Type Enum Tests ---")
-    from acr_runtime import (
-        HALDeviceType, RevolutionDeviceType
-    )
+    from runtime.hal import DeviceType as HALDeviceType
+    from runtime.acr_revolution import DeviceType as RevolutionDeviceType
     results.record("HAL DeviceType has RRAM",
                    HALDeviceType.RRAM.value == 'rram')
     results.record("HAL DeviceType has PCM",

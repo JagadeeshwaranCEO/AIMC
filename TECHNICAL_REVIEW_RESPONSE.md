@@ -126,8 +126,8 @@ runtime.shutdown()
 |--------|----------|-------------|----------|
 | **Calibration time** | Manual tuning (2-4 weeks) | ACR auto-calibrate (10 min) | 100-200× faster |
 | **Calibration time** | Exhaustive per-cell (8 hours) | ACR auto-calibrate (10 min) | 48× faster |
-| **Calibration error** | No compensation (15.2%) | Open-loop (3.2%) | 4.75× improvement |
-| **Calibration error** | Open-loop (3.2%) | Closed-loop (0.07%) | 45.7× improvement |
+| **Calibration error** | No compensation (15.2%) | Open-loop (7.3%) | 2.1× improvement |
+| **Calibration error** | Open-loop (7.3%) | Closed-loop (0.50%) | 14.6× improvement |
 | **Code portability** | Rewrite for each device | Same code, any device | 100% reuse |
 | **Programming pulses** | 10 per cell (naive) | 3 per cell (optimized) | 3.3× fewer |
 | **Drift management** | Manual recalibration | Automatic compensation | 95% reduction |
@@ -216,7 +216,7 @@ Same code. Different hardware. That is genuinely interesting.
 
 5. Runtime Guarantees
    - Deterministic semantics over nondeterministic hardware
-   - Error bounds (3.2% open-loop, 0.07% closed-loop)
+   - Error bounds (7.3% open-loop, 0.50% closed-loop mean; median 0.08%)
    - Drift compensation accuracy
 
 ### Deliverable 2: Reference Implementation
@@ -262,7 +262,7 @@ Same code. Different hardware. That is genuinely interesting.
    - Universal HAL (code portability)
 
 4. Experimental Results
-   - Calibration: 3.2% → 0.07% (45.7×)
+   - Calibration: 7.3% → 0.50% mean (14.6×; median 0.08%, ~95×)
    - Multi-architecture: >98% across RRAM/PCM/FeFET
    - Auto-calibration: 10 minutes vs 2-4 weeks
 
@@ -347,7 +347,7 @@ Same code. Different hardware. That is genuinely interesting.
 > 2. Complex-valued drift prediction that tracks magnitude and phase
 > 3. Universal HAL that enables code portability
 >
-> Experimental results show ACR reduces calibration time from 2-4 weeks to 10 minutes (100-200×) while achieving 3.2% open-loop and 0.07% closed-loop calibration error. The same codebase achieves >98% accuracy across RRAM, PCM, and FeFET devices.
+> Experimental results show ACR reduces calibration time from 2-4 weeks to 10 minutes (100-200×) while achieving 7.3% open-loop and 0.50% closed-loop calibration error (mean; median 0.08%). The same codebase achieves >98% accuracy across RRAM, PCM, and FeFET devices.
 
 ### For Industry
 

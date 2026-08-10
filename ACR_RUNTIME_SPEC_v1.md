@@ -425,8 +425,8 @@ Correction(cell, target):
 
 | Mode | Error | Applications |
 |------|-------|-------------|
-| Open-loop | 3.2% ± 0.4% | Fast approximate programming |
-| Closed-loop | 0.07% ± 0.01% | High-precision weight setting |
+| Open-loop | 7.3% mean \|error\| | Fast approximate programming |
+| Closed-loop | 0.50% mean \|error\| (median 0.08%) | High-precision weight setting |
 
 ### 7.3 Sparse Probe Calibration
 
@@ -512,8 +512,8 @@ class AdaptiveTickController:
 |-----------|-----------|-------|
 | Read accuracy | Without drift | `±σ_read` per cell |
 | Read accuracy | After tick | Within 1% of target |
-| Program accuracy | Open-loop | ±3.2% of target |
-| Program accuracy | Closed-loop | ±0.07% of target |
+| Program accuracy | Open-loop | ±7.3% of target (mean) |
+| Program accuracy | Closed-loop | ±0.50% of target (mean; median 0.08%) |
 | Drift bound | Between ticks | <5% deviation |
 | Tile availability | Any time | `Allocation succeeds if any tile free` |
 

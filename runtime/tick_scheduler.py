@@ -12,9 +12,8 @@ Uncertainty triggers more frequent ticks to maintain accuracy.
 This is the "closed-loop control" aspect of the Aegis-AIMC architecture.
 """
 
-import math
+from dataclasses import dataclass
 from typing import Dict, List, Optional
-from dataclasses import dataclass, field
 
 
 @dataclass

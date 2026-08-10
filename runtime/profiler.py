@@ -14,7 +14,7 @@ import json
 import math
 import statistics
 
-from emulator import AnalogCrossbar
+from runtime.emulator import AnalogCrossbar
 
 
 def _fit_power_law(xs, ys):

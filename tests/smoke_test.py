@@ -12,11 +12,11 @@ Run from the acr/ directory:
 import os
 import sys
 
-sys.path.append(os.path.join(os.path.dirname(__file__), "..", "runtime"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from emulator import AnalogCrossbar
-from profiler import DeviceProfiler
-from pulse_compiler import compile_pulse
+from runtime.emulator import AnalogCrossbar
+from runtime.profiler import DeviceProfiler
+from runtime.pulse_compiler import compile_pulse
 
 
 def main():

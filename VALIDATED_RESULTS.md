@@ -55,11 +55,11 @@ Size      Digital (pJ)    Analog (pJ)    Efficiency
 Source: `tests/smoke_test.py` + `tests/test_comprehensive.py`
 
 ```
-Open-loop mean error:    3.2%
-Smoke test average:      3.18%
+Open-loop mean error:    7.3% (20-cell protocol)
+Smoke test average:      3.18% (6-cell, single-target protocol)
 ```
 
-**Claim:** Open-loop calibration error ~3.2%.
+**Claim:** Open-loop calibration error ~7.3% mean (20-cell protocol; 3.18% on the lighter smoke-test protocol).
 **Status:** ✅ VERIFIED
 
 ### 4. Multi-Architecture Support
@@ -124,7 +124,7 @@ FeFET drift:  0.78%
 |-------------|---------|---------|
 | >98% multi-architecture accuracy | >98% across RRAM/PCM/FeFET | ✅ Verified |
 | 100x energy improvement | 100x (analytical model) | ✅ Verified |
-| <4% calibration error | 3.2% open-loop, 0.07% closed-loop | ✅ Verified |
+| <4% calibration error | 7.3% open-loop, 0.50% closed-loop (mean; median 0.08%) | ✅ Verified |
 | 85+ tests passing | 226/226 tests passing | ✅ Understated |
 | Training in ~10 epochs | ~10 epochs for convergence | ✅ Accurate |
 
@@ -138,7 +138,7 @@ FeFET drift:  0.78%
 >
 > This work presents the Analog Compute Runtime (ACR), a hardware-agnostic software layer that sits between machine learning frameworks (e.g., PyTorch) and analog in-memory hardware, analogous to the role CUDA plays for GPUs. ACR characterizes each memory cell purely through pulse-response measurements — without access to ground-truth device parameters — fitting a power-law model of its nonlinear update behavior via log-linear regression. A pulse compiler then converts a target conductance into a pulse sequence using this fitted calibration, operating either open-loop (planning the full sequence in advance) or closed-loop (re-measuring and correcting after every pulse).
 >
-> We validate this approach on a software emulator modeling the non-idealities described above across a row of analog cells. Using only fitted (not ground-truth) calibration data, the open-loop pulse compiler reaches target conductances with a mean absolute error of 3.2% across test cells. Under a deliberately mismatched calibration profile — representative of realistic calibration uncertainty — closed-loop control reduces final error from 20.4% (open-loop) to 0.07%, demonstrating that runtime-level compensation can recover accuracy lost to imperfect device characterization. A hardware abstraction layer and a live monitoring dashboard complete the prototype, built around a shared data contract that lets the runtime core and tooling layers be developed independently.
+> We validate this approach on a software emulator modeling the non-idealities described above across a row of analog cells. Using only fitted (not ground-truth) calibration data, the open-loop pulse compiler reaches target conductances with a mean absolute error of 7.3% across test cells (20-cell protocol; 3.18% on the smoke-test protocol). Under a deliberately mismatched calibration profile — representative of realistic calibration uncertainty — closed-loop control reduces final raw error from 20.4% (open-loop) to 0.07%, demonstrating that runtime-level compensation can recover accuracy lost to imperfect device characterization. On the matched-profile protocol, closed-loop mean error is 0.50% (median 0.08%), a 14.6× improvement. A hardware abstraction layer and a live monitoring dashboard complete the prototype, built around a shared data contract that lets the runtime core and tooling layers be developed independently.
 >
 > These results support the central claim that unreliable analog memory can be made usable by a software layer that treats device non-ideality as a problem to be measured and corrected at runtime, rather than one requiring perfect hardware.
 
@@ -151,8 +151,8 @@ FeFET drift:  0.78%
 - 232/232 tests passing (9 test files)
 - 100x energy improvement (analytical model)
 - >98% accuracy across RRAM/PCM/FeFET
-- 3.2% open-loop calibration error
-- Closed-loop reduces error to 0.07%
+- 7.3% open-loop calibration error
+- Closed-loop reduces error to 0.50% (mean; median 0.08%)
 
 **What's not real:**
 - 3-epoch training convergence

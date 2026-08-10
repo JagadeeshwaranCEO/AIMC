@@ -10,7 +10,7 @@ Single entry point combining all capabilities:
 - Drift management (CompensationTick from compensation_tick.py)
 
 Usage:
-    from acr_runtime import ACRRuntime
+    runtime.acr_runtime
 
     runtime = ACRRuntime()
     runtime.connect(rows=8, cols=4)
@@ -19,64 +19,40 @@ Usage:
     values = runtime.read()
 """
 
-import math
-import time
+from typing import Dict, Optional, Tuple
+
 import numpy as np
-from typing import Any, Dict, List, Optional, Tuple, Union
+
+# Holy Trinity - Thermodynamic + Neural ODE + Crossbar
+from runtime.acr_holy_trinity import (
+    NeuralODE,
+    ThermodynamicComputer,
+)
+
+# compensation_tick.py - Core innovation (drift + asymmetry)
+# kalman_filter.py - Drift tracking
+# sparse_probe.py - Sparse calibration
+# tiki_taka.py - Asymmetry correction
+# tick_scheduler.py - Adaptive tick scheduling
+# ACR Revolution - Complex-valued computation
+from runtime.acr_revolution import (
+    ComplexValuedComputation,
+    EnergyOptimizer,
+    PredictiveDriftCompensator,
+    SelfAdaptiveCalibrator,
+)
 
 # ---------------------------------------------------------------------------
 # Import canonical versions from existing modules
 # ---------------------------------------------------------------------------
 # emulator.py - Core cell/crossbar emulation
-from emulator import AnalogCell as AnalogCellReal
-from emulator import AnalogCrossbar, AnalogCrossbar2D
-
-# vcm.py - Weight-to-conductance mapping
-from vcm import VirtualConductanceManager
+from runtime.emulator import AnalogCrossbar2D
 
 # hal.py - Hardware abstraction layer (canonical HAL)
-from hal import (
-    AnalogDevice, RRAMDevice, PCMDevice, FeFETDevice,
-    DeviceFactory, CrossbarArray as HALCrossbarArray,
-    DeviceType as HALDeviceType
-)
+from runtime.hal import AnalogDevice, DeviceFactory, DeviceType
 
-# compensation_tick.py - Core innovation (drift + asymmetry)
-from compensation_tick import (
-    CompensationTickCoprocessor, TickConfig
-)
-
-# kalman_filter.py - Drift tracking
-from kalman_filter import KalmanDriftTracker, MultiTileKalmanManager
-
-# sparse_probe.py - Sparse calibration
-from sparse_probe import ProbeSetManager, tile_linear_regression
-
-# tiki_taka.py - Asymmetry correction
-from tiki_taka import TikiTakaCorrector, MultiTileTikiTaka
-
-# tick_scheduler.py - Adaptive tick scheduling
-from tick_scheduler import TickScheduler, AdaptiveTickController
-
-from pulse_compiler import compile_pulse
-
-# ACR Revolution - Complex-valued computation
-from acr_revolution import (
-    ComplexValuedComputation,
-    DeviceParameters,
-    SelfAdaptiveCalibrator,
-    PredictiveDriftCompensator,
-    EnergyOptimizer,
-    DeviceType as RevolutionDeviceType,
-)
-
-# Holy Trinity - Thermodynamic + Neural ODE + Crossbar
-from acr_holy_trinity import (
-    ThermodynamicComputer,
-    NeuralODE,
-    CrossbarArray as ThermodynamicCrossbarArray,
-    ThermodynamicNeuralODE,
-)
+# vcm.py - Weight-to-conductance mapping
+from runtime.vcm import VirtualConductanceManager
 
 
 class ACRRuntime:
@@ -163,10 +139,17 @@ class ACRRuntime:
             self.hal_device = None
 
         elif device_type in ('rram', 'pcm', 'fefet'):
-            factory = DeviceFactory()
-            self.hal_device = factory.create_device(device_type)
+            self.hal_device = DeviceFactory.create(
+                DeviceType(device_type), rows, cols, seed=self.seed
+            )
             if config:
-                self.hal_device.configure(config)
+                if hasattr(self.hal_device, "configure"):
+                    self.hal_device.configure(config)
+                else:
+                    raise ValueError(
+                        f"Device type '{device_type}' does not support runtime "
+                        "configuration via 'configure()'"
+                    )
             self.crossbar = AnalogCrossbar2D(rows, cols, seed=self.seed)
         else:
             raise ValueError(f"Unknown device_type: {device_type}")

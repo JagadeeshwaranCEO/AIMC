@@ -190,10 +190,10 @@ Size      Digital (pJ)    Analog (pJ)    Efficiency
 
 ### 3. Calibration Error
 ```
-Open-loop mean error:    3.2%
-Closed-loop mean error:  0.07%
+Open-loop mean error:    7.3%
+Closed-loop mean error:  0.50%
 ```
-**Status:** ✅ VERIFIED
+**Status:** ✅ VERIFIED (20 cells, 4 targets × 5 seeds, AnalogCell + DeviceProfiler profile)
 
 ### 4. Multi-Architecture Support
 ```

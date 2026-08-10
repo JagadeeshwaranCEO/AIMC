@@ -69,8 +69,8 @@ AnalogCrossbar2D (software emulator)
 
 | Metric | Value |
 |--------|-------|
-| Open-loop calibration error | 3.2% |
-| Closed-loop calibration error | 0.07% (45.7× improvement) |
+| Open-loop calibration error | 7.3% (mean \|error\|) |
+| Closed-loop calibration error | 0.50% mean / 0.08% median (14.6×) |
 | RRAM training accuracy (epoch 15) | 98.56% |
 | PCM training accuracy (epoch 15) | 99.76% |
 | FeFET training accuracy (epoch 15) | 99.49% |
@@ -144,7 +144,7 @@ Please address **all** of the following in your response, prioritized as you see
 ### Topic 6: Novelty and Paper Positioning
 - What computer systems or architecture conferences should this target (ISCA, MICRO, ASPLOS, HPCA)?
 - How does ACR compare to Microsoft's Project Brainwave, Google's TPU, or Tesla's Dojo — not in performance, but in **abstraction philosophy**?
-- What is the most publishable result the team has (closed-loop 0.07% error? multi-architecture portability? Compensation Tick architecture?)?
+- What is the most publishable result the team has (closed-loop 0.50% mean error? multi-architecture portability? Compensation Tick architecture?)?
 - How should the paper frame the "runtime for analog" narrative to differentiate from device-physics papers?
 
 ### Topic 7: Emerging Hardware Trends

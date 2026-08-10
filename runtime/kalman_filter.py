@@ -11,9 +11,10 @@ This is the core of the Compensation Tick's drift tracking capability.
 """
 
 import math
+from dataclasses import dataclass
+from typing import Dict, List
+
 import numpy as np
-from typing import Optional, List, Dict
-from dataclasses import dataclass, field
 
 
 @dataclass

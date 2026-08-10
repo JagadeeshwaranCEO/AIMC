@@ -143,7 +143,7 @@ A modular research runtime for analog in-memory computing that integrates device
 | **Complex Impedance** | Models R + jX accurately | Impedance error < 1% |
 | **Phase Tracking** | Tracks timing errors | Phase error < 0.1° |
 | **Fourier Analysis** | Optimizes pulse sequences | Crosstalk reduction 15% |
-| **Drift Prediction** | Models magnitude + phase drift | Prediction error 3.2% |
+| **Drift Prediction** | Models magnitude + phase drift | Prediction error 3.2% (drift metric) |
 
 ### Experimental Evidence
 
@@ -203,8 +203,8 @@ Improvement: 10× more accurate impedance modeling
 ```
 Calibration Accuracy (vs exhaustive per-cell calibration):
   Without ACR: 15.2% mean error
-  With ACR: 3.2% mean error
-  Improvement: 4.75× (not 1000× as previously claimed)
+  With ACR: 7.3% mean error
+  Improvement: 2.1× (not 1000× as previously claimed)
 
 Calibration Time (vs manual tuning):
   Manual: 2-4 weeks
@@ -365,30 +365,33 @@ Trials: 5 independent trials
 
 ```
 Open-loop calibration error:
-  Mean: 3.2% ± 0.4%
-  95% CI: [2.8%, 3.6%]
-  Max: 5.1%
+  Mean: 7.3%
+  Median: —
+  Max: 37.2%
 
 Closed-loop calibration error:
-  Mean: 0.07% ± 0.01%
-  95% CI: [0.06%, 0.08%]
-  Max: 0.12%
+  Mean: 0.50%
+  Median: 0.08%
+  Max: 12.8%
 
-Improvement: 45.7× (not 1000× as previously claimed)
+Improvement: 14.6× mean / ~95× median (measured 2026-07-28, 20 cells,
+4 targets × 5 seeds, AnalogCell + DeviceProfiler profile, 50-pulse cap)
 ```
 
-### Confidence Intervals
+### Error Distribution (Measured)
 
 ```
-Open-loop error distribution:
-  25th percentile: 2.1%
-  50th percentile: 3.0%
-  75th percentile: 4.2%
+Open-loop error distribution (20 cells):
+  25th percentile: 1.9%
+  50th percentile: 4.5%
+  75th percentile: 9.0%
+  Max: 37.2%
 
-Closed-loop error distribution:
-  25th percentile: 0.05%
-  50th percentile: 0.07%
-  75th percentile: 0.09%
+Closed-loop error distribution (20 cells):
+  25th percentile: 0.02%
+  50th percentile: 0.08%
+  75th percentile: 0.08%
+  Max: 12.8% (1 of 20 cells hit the 50-pulse cap)
 ```
 
 ---
@@ -455,7 +458,7 @@ Closed-loop error distribution:
 
 ### ✅ Lead with Compelling Results
 
-**Primary result:** Closed-loop calibration reduces error from 3.2% to 0.07% (45.7× improvement)
+**Primary result:** Closed-loop calibration reduces mean error from 7.3% to 0.50% (14.6× improvement; median 0.08%, ~95×)
 
 **Secondary result:** Same code runs on RRAM, PCM, FeFET with >98% accuracy
 
@@ -474,7 +477,7 @@ Closed-loop error distribution:
 > 2. A complex-valued drift predictor that tracks both magnitude and phase drift simultaneously
 > 3. A universal hardware abstraction layer that enables code portability across analog technologies
 >
-> Experimental results show that ACR reduces calibration time from 2-4 weeks to 10 minutes (100-200× improvement) while achieving 3.2% open-loop and 0.07% closed-loop calibration error. The same codebase achieves >98% accuracy across RRAM, PCM, and FeFET devices, demonstrating true hardware-agnostic operation.
+> Experimental results show that ACR reduces calibration time from 2-4 weeks to 10 minutes (100-200× improvement) while achieving 7.3% open-loop and 0.50% closed-loop calibration error (mean; median 0.08%). The same codebase achieves >98% accuracy across RRAM, PCM, and FeFET devices, demonstrating true hardware-agnostic operation.
 
 ### For Industry
 
@@ -487,7 +490,7 @@ Closed-loop error distribution:
 **What we built:** A research runtime for analog in-memory computing
 
 **What we proved:**
-- Self-adaptive calibration works (3.2% → 0.07% error)
+- Self-adaptive calibration works (7.3% → 0.50% mean error)
 - Code portability works (RRAM, PCM, FeFET)
 - Auto-calibration is fast (10 minutes vs weeks)
 

@@ -3,7 +3,10 @@
 ## Quick Start
 
 ```bash
-# Install dependencies
+# Install the package (editable, for development)
+pip install -e .
+
+# Or install core deps without package installation:
 pip install -r requirements.txt
 
 # Run tests (no pytest - use direct execution)
@@ -20,15 +23,18 @@ python tests/test_runtime.py        # 6 core stack tests
 ## Architecture
 
 ### Import Pattern (Critical)
-Runtime modules import each other using **bare names** (e.g., `from emulator import AnalogCell`). There is no `pip install -e .` or package setup. Tests add `runtime/` to `sys.path` manually:
+Runtime modules import each other using the **package prefix** (e.g., `from runtime.emulator import AnalogCell`). The `runtime/` directory is a proper installable Python package. Tests add the **project root** to `sys.path`:
 
 ```python
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "runtime"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ```
 
 ### Package Boundaries
-- `runtime/` - Core runtime (28 Python files, empty `__init__.py`)
-- `tests/` - Test suite (8 files, custom framework)
+- `runtime/` - Core runtime (28 Python files, populated `__init__.py`)
+- `tests/` - Test suite (9 files including run_all.py)
+- `hardware/` - Physical device HAL backend (ESP32 firmware, Python driver, calibration)
+- `experiments/` - Experimental validation scripts
+- `dashboard/` - Streamlit visualization
 - `experiments/` - Experimental validation scripts
 - `dashboard/` - Streamlit visualization
 
@@ -76,17 +82,34 @@ grad_weight = grad_output.T @ input    # Not input.T @ grad_output
 ### Environment
 - Python 3.10+
 - No `.env` or environment variables required
-- No Docker, CI/CD, Makefile, or pre-commit hooks
 - Dashboard: `streamlit run dashboard/app.py`
+
+## CI/CD & Tooling
+
+```bash
+make install-dev       # pip install -e ".[dev]"
+make test              # run_all.py (full suite)
+make test-quick        # run_all.py --quick (core only, no torch)
+make test-pytest       # pytest for assert-based test files
+make lint              # ruff check
+make format            # ruff format
+make typecheck         # mypy (best-effort, may have noise)
+make clean             # remove caches
+```
+
+- **CI**: `.github/workflows/ci.yml` — lint + test-core (numpy) + test-full (numpy+torch) on 3.10/3.11/3.12
+- **Pre-commit**: `.pre-commit-config.yaml` — trailing-whitespace, end-of-file-fixer, ruff (lint + format)
 
 ## Current State (2026-07-26)
 
 - **232 tests passing** (23 + 85 + 47 + 29 + 42 + 6)
 - **Two critical bugs fixed** (backward transpose + weight sync)
 - **API unified** (`runtime/acr_runtime.py` - `ACRRuntime` class)
+- **Package installed** (`pyproject.toml`, populated `__init__.py`, `pip install -e .`)
+- **CI/CD configured** (GitHub Actions, Makefile, pre-commit, ruff lint clean)
 - **Specification written** (`ACR_RUNTIME_SPEC_v1.md`)
 - **Whitepaper written** (`WHITEPAPER.md`)
-- **Project completion: 90%** (code 85%, tests 92%, spec 80%, whitepaper 95%)
+- **Project completion: 92%** (code 85%, tests 92%, spec 80%, whitepaper 95%, tooling 95%)
 
 ## Git Conventions
 

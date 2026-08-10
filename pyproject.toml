@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acr-runtime"
+version = "1.0.0"
+description = "Analog Compute Runtime — deterministic semantics over nondeterministic analog hardware"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Jagadeeshwaran E", email = "jagadeeshwaran@gojan.ac.in"},
+    {name = "Naveen Kumaran P"},
+    {name = "Kaarthik Saai B V"},
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: System :: Hardware",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.0"]
+dashboard = ["streamlit>=1.30", "pandas>=2.0", "matplotlib>=3.7"]
+dev = ["pytest>=7", "ruff>=0.1", "mypy>=1.0"]
+
+[tool.setuptools.packages.find]
+include = ["runtime*"]
+
+[tool.setuptools.package-data]
+"runtime" = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+# Naming rules (N) cause noise in test/experiment code with domain-specific vars (V, I, X, Y)
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401", "F403"]
+"tests/*" = ["E501", "E741"]
+"experiments/*" = ["E501", "E741"]
+"dashboard/*" = ["E501", "E741"]
+"runtime/*" = ["E501", "E741"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+strict = false
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = []
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::pytest.PytestReturnNotNoneWarning",
+]

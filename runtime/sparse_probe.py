@@ -12,9 +12,10 @@ This achieves 20x speedup over brute-force verify-write while maintaining
 stable convergence.
 """
 
-import numpy as np
 import math
-from typing import List, Tuple, Optional
+from typing import List, Tuple
+
+import numpy as np
 
 
 def select_probe_set(rows: int, cols: int, fraction: float = 0.05,

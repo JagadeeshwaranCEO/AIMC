@@ -14,8 +14,9 @@ This moves the runtime from reactive to adaptive.
 """
 
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
 from enum import Enum
+from typing import Dict, List, Optional
+
 import numpy as np
 
 

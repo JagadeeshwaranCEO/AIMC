@@ -12,9 +12,10 @@ Each model captures the unique characteristics of the technology:
 - Noise profile
 - Endurance limits
 """
-import numpy as np
 from dataclasses import dataclass
 from enum import Enum, auto
+
+import numpy as np
 
 
 class DeviceType(Enum):
@@ -41,7 +42,7 @@ class DeviceCharacteristics:
 class RRAMDevice:
     """
     Resistive RAM (RRAM/ReRAM) Model
-    
+
     Characteristics:
     - High endurance (10^12 cycles)
     - Moderate speed (10-100ns)
@@ -49,7 +50,7 @@ class RRAMDevice:
     - Good data retention
     - Susceptible to sneak paths
     """
-    
+
     def __init__(self, seed=42):
         self.rng = np.random.RandomState(seed)
         self.char = DeviceCharacteristics(
@@ -64,7 +65,7 @@ class RRAMDevice:
             write_noise=0.08,
             nonlinearity=1.8
         )
-    
+
     def apply_pulse(self, g_current, direction, pulse_width=1.0):
         """Apply SET or RESET pulse to RRAM cell."""
         if direction == "SET":
@@ -73,18 +74,18 @@ class RRAMDevice:
         else:
             # RRAM RESET: Filament dissolution
             delta = -self.char.energy_pJ * pulse_width * ((g_current/self.char.g_max) ** self.char.nonlinearity)
-        
+
         # Add write noise
         noise = self.rng.normal(0, self.char.write_noise * abs(delta))
         delta += noise
-        
+
         return np.clip(g_current + delta, self.char.g_min, self.char.g_max)
-    
+
     def read(self, g_true):
         """Read conductance with noise."""
         noise = self.rng.normal(0, self.char.read_noise * g_true)
         return np.clip(g_true + noise, self.char.g_min, self.char.g_max)
-    
+
     def drift(self, g_current, dt):
         """Simulate conductance drift over time."""
         # RRAM drift follows logarithmic behavior
@@ -95,7 +96,7 @@ class RRAMDevice:
 class PCMDevice:
     """
     Phase-Change Memory (PCM) Model
-    
+
     Characteristics:
     - High density
     - Moderate speed (50-200ns)
@@ -103,7 +104,7 @@ class PCMDevice:
     - Lower endurance than RRAM
     - Good multi-level capability
     """
-    
+
     def __init__(self, seed=42):
         self.rng = np.random.RandomState(seed)
         self.char = DeviceCharacteristics(
@@ -118,7 +119,7 @@ class PCMDevice:
             write_noise=0.06,
             nonlinearity=1.2
         )
-    
+
     def apply_pulse(self, g_current, direction, pulse_width=1.0):
         """Apply SET or RESET pulse to PCM cell."""
         if direction == "SET":
@@ -127,17 +128,17 @@ class PCMDevice:
         else:
             # PCM RESET: Amorphization (faster)
             delta = -self.char.energy_pJ * pulse_width * ((g_current/self.char.g_max) ** self.char.nonlinearity)
-        
+
         noise = self.rng.normal(0, self.char.write_noise * abs(delta))
         delta += noise
-        
+
         return np.clip(g_current + delta, self.char.g_min, self.char.g_max)
-    
+
     def read(self, g_true):
         """Read conductance with noise."""
         noise = self.rng.normal(0, self.char.read_noise * g_true)
         return np.clip(g_true + noise, self.char.g_min, self.char.g_max)
-    
+
     def drift(self, g_current, dt):
         """PCM has significant drift, especially at low conductance."""
         # PCM drift is stronger at low conductance (amorphous phase)
@@ -149,7 +150,7 @@ class PCMDevice:
 class FeFETDevice:
     """
     Ferroelectric FET (FeFET) Model
-    
+
     Characteristics:
     - Very fast (<10ns)
     - Very low energy
@@ -157,7 +158,7 @@ class FeFETDevice:
     - Very low drift
     - Limited multi-level states
     """
-    
+
     def __init__(self, seed=42):
         self.rng = np.random.RandomState(seed)
         self.char = DeviceCharacteristics(
@@ -172,7 +173,7 @@ class FeFETDevice:
             write_noise=0.03,
             nonlinearity=1.0   # Most linear
         )
-    
+
     def apply_pulse(self, g_current, direction, pulse_width=1.0):
         """Apply SET or RESET pulse to FeFET cell."""
         if direction == "SET":
@@ -181,17 +182,17 @@ class FeFETDevice:
         else:
             # FeFET: Reverse polarization
             delta = -self.char.energy_pJ * pulse_width * ((g_current/self.char.g_max) ** self.char.nonlinearity)
-        
+
         noise = self.rng.normal(0, self.char.write_noise * abs(delta))
         delta += noise
-        
+
         return np.clip(g_current + delta, self.char.g_min, self.char.g_max)
-    
+
     def read(self, g_true):
         """Read conductance with noise."""
         noise = self.rng.normal(0, self.char.read_noise * g_true)
         return np.clip(g_true + noise, self.char.g_min, self.char.g_max)
-    
+
     def drift(self, g_current, dt):
         """FeFET has minimal drift."""
         drift_delta = g_current * self.char.drift_coeff * np.log1p(dt)
@@ -223,9 +224,9 @@ def get_all_devices(seed=42):
 if __name__ == "__main__":
     print("AIMC Device Models")
     print("=" * 50)
-    
+
     devices = get_all_devices()
-    
+
     for dtype, device in devices.items():
         print(f"\n{device.char.name}:")
         print(f"  Speed: {device.char.speed_ns} ns")

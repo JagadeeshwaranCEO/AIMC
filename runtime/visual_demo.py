@@ -9,19 +9,16 @@ Creates compelling ASCII art visualizations of the ACR runtime:
 
 Perfect for hackathon demos and terminal presentations.
 """
-import time
-import sys
 import os
+import sys
+
 import numpy as np
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "runtime"))
 
-from emulator import AnalogCrossbar2D
-from device_manager import DeviceManager
-from scheduler import RuntimeScheduler
-from vcm import VirtualConductanceManager
-from fault_injection import FaultInjector, FaultTolerantCrossbar
-from adaptive_calibration import AdaptiveCalibrationEngine
+from runtime.adaptive_calibration import AdaptiveCalibrationEngine
+from runtime.emulator import AnalogCrossbar2D
+from runtime.fault_injection import FaultInjector, FaultTolerantCrossbar
 
 
 class ASCIIArt:

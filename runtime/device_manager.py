@@ -5,8 +5,9 @@ Tracks crossbar hardware tiles, allocation, and tile health.
 Manages a pool of physical/emulated hardware tiles, tracking health,
 thermal metrics, and allocation state - similar to a CUDA device manager.
 """
-from typing import Dict, List, Optional, Tuple
-from emulator import AnalogCrossbar2D
+from typing import Dict, List
+
+from runtime.emulator import AnalogCrossbar2D
 
 
 class DeviceManager:
@@ -14,7 +15,7 @@ class DeviceManager:
         self.tile_rows = tile_rows
         self.tile_cols = tile_cols
         self.total_tiles = total_tiles
-        
+
         # Initialize tile pool
         self.tiles: Dict[int, dict] = {
             i: {
@@ -35,7 +36,7 @@ class DeviceManager:
             }
             for i in range(total_tiles)
         }
-        
+
         # Statistics
         self.stats = {
             "total_allocations": 0,
@@ -60,7 +61,7 @@ class DeviceManager:
         """Allocate multiple tiles at once."""
         if count > self.available_tiles():
             raise RuntimeError(f"Requested {count} tiles but only {self.available_tiles()} available")
-        
+
         allocated = []
         for _ in range(count):
             allocated.append(self.allocate_tile())
@@ -178,32 +179,32 @@ class DeviceManager:
 
 if __name__ == "__main__":
     print("Testing ACR Device Manager...")
-    
+
     dm = DeviceManager(total_tiles=4, tile_rows=8, tile_cols=8)
     print(f"Created device with {dm.total_tiles} tiles ({dm.tile_rows}x{dm.tile_cols})")
     print(f"Available tiles: {dm.available_tiles()}")
-    
+
     # Allocate some tiles
     tile0 = dm.allocate_tile()
     tile1 = dm.allocate_tile()
     print(f"Allocated tiles: {tile0}, {tile1}")
     print(f"Available tiles after allocation: {dm.available_tiles()}")
-    
+
     # Get tile info
     info = dm.get_tile_info(tile0)
     print(f"Tile {tile0} info: {info}")
-    
+
     # Record operations
     dm.record_operation(tile0)
     dm.record_operation(tile0)
     dm.record_operation(tile1)
-    
+
     stats = dm.get_system_stats()
     print(f"System stats: {stats}")
-    
+
     # Free tiles
     dm.free_tile(tile0)
     dm.free_tile(tile1)
     print(f"Available tiles after freeing: {dm.available_tiles()}")
-    
+
     print("Device Manager functional!")

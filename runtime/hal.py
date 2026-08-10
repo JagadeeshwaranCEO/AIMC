@@ -10,9 +10,10 @@ This separation is where long-term value lies.
 """
 
 from abc import ABC, abstractmethod
-from typing import Dict, List, Tuple, Optional, Any
 from dataclasses import dataclass
 from enum import Enum
+from typing import List
+
 import numpy as np
 
 
@@ -96,7 +97,6 @@ class RRAMDevice(AnalogDevice):
         return np.clip(val, 0.0, 1.0)
 
     def write(self, row: int, col: int, target: float) -> float:
-        delta = target - self.conductances[row, col]
         noise = np.random.randn() * 0.02
         self.conductances[row, col] = np.clip(target + noise, 0.0, 1.0)
         return self.conductances[row, col]

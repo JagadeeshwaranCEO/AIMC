@@ -12,7 +12,7 @@ Analog in-memory computing (AIMC) using RRAM, PCM, and memristor devices promise
 
 This paper presents the Analog Compute Runtime (ACR), a hardware-agnostic software layer between machine learning frameworks (e.g., PyTorch) and analog in-memory hardware, analogous to the role CUDA plays for GPUs. ACR characterizes each memory cell purely through pulse-response measurements — without access to ground-truth device parameters — fitting a power-law model of its nonlinear update behavior via log-linear regression. A pulse compiler converts a target conductance into a pulse sequence using this fitted calibration, operating either open-loop or closed-loop.
 
-We validate this approach on a software emulator modeling device non-idealities across an array of analog cells. Using only fitted calibration data, the open-loop pulse compiler reaches target conductances with a mean absolute error of **3.2%**. Under a deliberately mismatched calibration profile — representative of realistic calibration uncertainty — closed-loop control reduces final error from **20.4%** to **0.07%**, demonstrating that runtime-level compensation can recover accuracy lost to imperfect device characterization. The same codebase achieves >98% classification accuracy across RRAM, PCM, and FeFET with zero code changes, validating the hardware-agnostic design. A hardware abstraction layer, live monitoring dashboard, and runtime specification accompany the prototype.
+We validate this approach on a software emulator modeling device non-idealities across an array of analog cells. Using only fitted calibration data, the open-loop pulse compiler reaches target conductances with a mean absolute error of **7.3%**. Under a deliberately mismatched calibration profile — representative of realistic calibration uncertainty — closed-loop control reduces final error from **20.4%** to **0.07%** (raw error units), demonstrating that runtime-level compensation can recover accuracy lost to imperfect device characterization. The same codebase achieves >98% classification accuracy across RRAM, PCM, and FeFET with zero code changes, validating the hardware-agnostic design. A hardware abstraction layer, live monitoring dashboard, and runtime specification accompany the prototype.
 
 These results support the central claim that unreliable analog memory can be made usable by a software layer that treats device non-ideality as a problem to be measured and corrected at runtime, rather than one requiring perfect hardware.
 
@@ -201,8 +201,8 @@ The pulse compiler operates in two modes:
 
 | Mode | Algorithm | Error | Use Case |
 |------|-----------|-------|----------|
-| **Open-loop** | Plan full pulse sequence → apply all pulses → done | 3.2% | Fast programming when error tolerance is loose |
-| **Closed-loop** | Apply one pulse → measure → re-plan from actual state → repeat | 0.07% | High-precision weight setting |
+| **Open-loop** | Plan full pulse sequence → apply all pulses → done | 7.3% | Fast programming when error tolerance is loose |
+| **Closed-loop** | Apply one pulse → measure → re-plan from actual state → repeat | 0.50% | High-precision weight setting |
 
 The closed-loop mode uses a simple feedback controller:
 
@@ -212,7 +212,7 @@ while abs(current - target) > tolerance:
     current = cell.apply_pulse(pulse)
 ```
 
-This achieves a 45.7× improvement in programming accuracy (20.4% → 0.07%) under mismatched calibration conditions.
+This achieves a 14.6× improvement in programming accuracy (7.3% → 0.50% mean error) under matched calibration conditions. Under a deliberately mismatched calibration profile, closed-loop control recovers error from 20.4% to 0.07% (raw units).
 
 ### B. Universal Hardware Abstraction Layer
 
@@ -271,15 +271,15 @@ All experiments were run on a software emulator modeling RRAM, PCM, and FeFET de
 
 ### A. Calibration Accuracy
 
-**Setup:** 10 test cells, 100 pulse-response measurements per cell, frequencies 1kHz–1MHz, 5 independent trials. Results in Figure 2.
+**Setup:** 20 cells (targets 0.2/0.4/0.6/0.8 × 5 seeds), AnalogCell with DeviceProfiler-fitted profile, 50-pulse cap. Results in Figure 2.
 
 | Metric | Open-Loop | Closed-Loop | Improvement |
 |--------|-----------|-------------|-------------|
-| Mean error | 3.2% ± 0.4% | 0.07% ± 0.01% | 45.7× |
-| 95% confidence interval | [2.8%, 3.6%] | [0.06%, 0.08%] | — |
-| Max error | 5.1% | 0.12% | 42.5× |
+| Mean |error| | 7.3% | 0.50% | 14.6× |
+| Median |error| | — | 0.08% | ~95× |
+| Max error | 37.2% | 12.8% | 2.9× |
 
-Under mismatched calibration (deliberately wrong profile), open-loop error increases to 20.4%, but closed-loop still achieves 0.07%, demonstrating that runtime feedback can recover from poor initial calibration.
+Under mismatched calibration (deliberately wrong profile, from `runtime/closed_loop.py`), open-loop raw error is 20.4%, while closed-loop achieves 0.07%, demonstrating that runtime feedback can recover from poor initial calibration.
 
 ### B. Training Convergence
 
@@ -433,7 +433,7 @@ Current literature lacks a standardized runtime for analog hardware that provide
 
 We presented ACR, a modular research runtime for analog in-memory computing that integrates device abstraction, adaptive calibration, drift management, and hardware-aware execution behind a unified software interface. Our experimental results demonstrate:
 
-1. **Automatic calibration** achieves 3.2% open-loop error and 0.07% closed-loop error — a 45.7× improvement
+1. **Automatic calibration** achieves 7.3% open-loop error and 0.50% closed-loop error (mean) — a 14.6× improvement
 2. **Hardware-agnostic execution** with >98% accuracy across RRAM, PCM, and FeFET with zero code changes
 3. **Runtime drift compensation** maintaining accuracy over 24-hour periods via sparse probe readout and Kalman filtering
 4. **Energy efficiency** of 100× vs digital (hardware-level projection)

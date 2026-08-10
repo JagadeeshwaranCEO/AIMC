@@ -9,11 +9,11 @@ brute-force while maintaining comparable accuracy recovery.
 Key Metric: Speedup factor = 1 / probe_fraction = 20x for 5% probes
 """
 
-import sys
 import os
-import numpy as np
+import sys
+
 import matplotlib.pyplot as plt
-from pathlib import Path
+import numpy as np
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "runtime"))
 
@@ -107,7 +107,7 @@ def run_efficiency_proxy():
     print()
     print("Key Finding:")
     print(f"  5% probe fraction achieves {1/0.05:.0f}x speedup")
-    print(f"  while maintaining comparable accuracy recovery")
+    print("  while maintaining comparable accuracy recovery")
 
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
     fig.suptitle('AIMC Efficiency Proxy: Sparse Probe vs Verify-Write',
@@ -119,8 +119,8 @@ def run_efficiency_proxy():
     sp_ops_list = [tile_results[(r, c)]['sp_ops'] for r, c in tile_sizes]
     x_pos = np.arange(len(tile_labels))
     width = 0.35
-    bars1 = ax.bar(x_pos - width/2, vw_ops_list, width, label='Verify-Write (100%)', color='#F44336')
-    bars2 = ax.bar(x_pos + width/2, sp_ops_list, width, label='Sparse Probe (5%)', color='#4CAF50')
+    ax.bar(x_pos - width/2, vw_ops_list, width, label='Verify-Write (100%)', color='#F44336')
+    ax.bar(x_pos + width/2, sp_ops_list, width, label='Sparse Probe (5%)', color='#4CAF50')
     ax.set_xlabel('Tile Size')
     ax.set_ylabel('Operations Required')
     ax.set_title('Operations by Tile Size')
@@ -157,8 +157,8 @@ def run_efficiency_proxy():
     vw_values = [vw_ops_list[1], 0, 0]
     sp_values = [sp_ops_list[1] * 0.8, sp_ops_list[1] * 0.1, sp_ops_list[1] * 0.1]
     x_pos = np.arange(len(metrics))
-    bars1 = ax.bar(x_pos - width/2, vw_values, width, label='Verify-Write', color='#F44336')
-    bars2 = ax.bar(x_pos + width/2, sp_values, width, label='Sparse Probe', color='#4CAF50')
+    ax.bar(x_pos - width/2, vw_values, width, label='Verify-Write', color='#F44336')
+    ax.bar(x_pos + width/2, sp_values, width, label='Sparse Probe', color='#4CAF50')
     ax.set_ylabel('Operations')
     ax.set_title('Operation Breakdown (64x64)')
     ax.set_xticks(x_pos)
@@ -177,10 +177,10 @@ def run_efficiency_proxy():
         f.write("Tile Size Analysis:\n")
         for (r, c), res in tile_results.items():
             f.write(f"  {r}x{c}: {res['speedup']:.1f}x speedup\n")
-        f.write(f"\nProbe Fraction Analysis (64x64):\n")
+        f.write("\nProbe Fraction Analysis (64x64):\n")
         for frac, res in fraction_results.items():
             f.write(f"  {frac:.0%}: {res['speedup']:.1f}x speedup, {res['accuracy']:.2%} accuracy\n")
-        f.write(f"\nKey Finding: 5% probe achieves 20x speedup\n")
+        f.write("\nKey Finding: 5% probe achieves 20x speedup\n")
     print("✓ Results saved: efficiency_proxy_results.txt")
 
     plt.close()

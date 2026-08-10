@@ -18,10 +18,10 @@ class VirtualConductanceManager:
         """
         Differential pair mapping: W = G_pos - G_neg
         Maps real weights into two positive conductance matrices.
-        
+
         Args:
             weight_matrix: 2D array-like of weights (can be negative)
-            
+
         Returns:
             Tuple of (g_pos, g_neg) as numpy arrays
         """
@@ -49,13 +49,13 @@ class VirtualConductanceManager:
         """
         if g_range is None:
             g_range = (self.g_min, self.g_max)
-        
+
         w_array = np.array(weight_matrix)
         w_min, w_max = w_array.min(), w_array.max()
-        
+
         if w_max - w_min < 1e-10:
             return np.full_like(w_array, (g_range[0] + g_range[1]) / 2)
-        
+
         scaled = (w_array - w_min) / (w_max - w_min)
         return scaled * (g_range[1] - g_range[0]) + g_range[0]
 
@@ -71,24 +71,24 @@ class VirtualConductanceManager:
 
 if __name__ == "__main__":
     vcm = VirtualConductanceManager(g_min=0.0, g_max=1.0)
-    
+
     test_weights = [
         [0.5, -0.3, 0.8],
         [-0.2, 0.6, -0.1],
         [0.4, -0.7, 0.9]
     ]
-    
+
     print("Original weights:")
     print(np.array(test_weights))
-    
+
     g_pos, g_neg = vcm.weight_to_conductance_pair(test_weights)
     print("\nPositive conductances (G⁺):")
     print(g_pos)
     print("\nNegative conductances (G⁻):")
     print(g_neg)
-    
+
     g_diff = vcm.conductance_to_weight(g_pos, g_neg)
     print("\nEffective weights (G⁺ - G⁻):")
     print(g_diff)
-    
+
     print("\nVCM functional!")

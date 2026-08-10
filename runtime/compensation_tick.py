@@ -15,14 +15,13 @@ Three-layer architecture:
 This is the core innovation of Aegis-AIMC.
 """
 
-import math
-import time
-from typing import Dict, List, Tuple, Optional, Any
 from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional, Tuple
+
 import numpy as np
 
-from sparse_probe import ProbeSetManager, tile_linear_regression
-from kalman_filter import MultiTileKalmanManager
+from runtime.kalman_filter import MultiTileKalmanManager
+from runtime.sparse_probe import ProbeSetManager, tile_linear_regression
 
 
 @dataclass
@@ -300,7 +299,7 @@ class CompensationTickCoprocessor:
 
         self.kalman_manager.initialize_tile(tile_id)
 
-        tiki_taka = TikiTakaCorrector(tile_id, probe_indices)
+        TikiTakaCorrector(tile_id, probe_indices)
 
         self.tile_states[tile_id] = TileTickState(
             tile_id=tile_id,

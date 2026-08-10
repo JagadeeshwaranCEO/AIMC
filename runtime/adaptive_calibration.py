@@ -11,10 +11,9 @@ This is what makes ACR a RUNTIME, not just an emulator:
 - Self-healing hardware
 """
 import time
-import numpy as np
-from typing import Dict, List, Optional
 from dataclasses import dataclass, field
 from enum import Enum, auto
+from typing import List
 
 
 class CalibrationState(Enum):
@@ -161,7 +160,7 @@ class AdaptiveCalibrationEngine:
 
 if __name__ == "__main__":
     print("Testing ACR Adaptive Calibration Engine...")
-    from emulator import AnalogCrossbar2D
+    from runtime.emulator import AnalogCrossbar2D
 
     xbar = AnalogCrossbar2D(rows=4, cols=4, seed=42)
     engine = AdaptiveCalibrationEngine()

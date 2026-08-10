@@ -8,7 +8,7 @@
 | Training convergence | No training loop | 100% in 3 epochs | Need training module |
 | Energy efficiency | No measurement | 100× improvement | Need energy model |
 | Multi-architecture | Not tested | >98% accuracy | Need testing |
-| Calibration error | 3.2% | <2% | Need improvement |
+| Calibration error | 7.3% | <2% | Need improvement |
 | Tests | 6/6 (pulse compiler only) | Full system coverage | Need more tests |
 
 ---
@@ -93,7 +93,7 @@ Lines of code:     646 → 3,646 (+3,000)
 Training:          None → Working training loop
 Energy:            None → Basic energy model
 Multi-arch:        None → Device comparison
-Calibration:       3.2% → <2%
+Calibration:       7.3% → <2%
 ```
 
 ### After Phase 2
@@ -122,7 +122,7 @@ Documentation:     README → Full docs
 | Training convergence | None | 100% in 3 epochs | Training engine |
 | Energy efficiency | None | 100× improvement | Energy model |
 | Multi-architecture | None | >98% accuracy | Device testing |
-| Calibration error | 3.2% | <1.8% | Calibration engine |
+| Calibration error | 7.3% | <1.8% | Calibration engine |
 | Tests | 6 | 50+ | Test suites |
 
 ---

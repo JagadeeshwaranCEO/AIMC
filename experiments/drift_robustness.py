@@ -8,11 +8,11 @@ Demonstrates 24-hour simulated drift time-series showing:
 This is the "drift robustness time-series" plot that judges need to see.
 """
 
-import sys
 import os
-import numpy as np
+import sys
+
 import matplotlib.pyplot as plt
-from pathlib import Path
+import numpy as np
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "runtime"))
 
@@ -89,16 +89,14 @@ def simulate_drift_robustness():
 
     nu_hat = 0.01
     P = 0.01
-    Q = 1e-6
     R = 0.01
     G0_probe = None
     t0_probe = None
 
-    scale, offset = 1.0, 0.0
+    scale, _offset = 1.0, 0.0
     tick_interval_hours = 1.0
     last_tick_hour = 0.0
 
-    probe_fraction = 0.05
     n_probes = 20
     rng = np.random.RandomState(42)
     probe_indices = [(rng.randint(0, 784), rng.randint(0, 128)) for _ in range(n_probes)]
@@ -138,7 +136,7 @@ def simulate_drift_robustness():
             last_tick_hour = hour
 
             scale = 1.0 - abs(nu_hat - nu) * 0.5
-            offset = (nu_hat - nu) * 0.1
+            (nu_hat - nu) * 0.1
 
         nu_hat_history.append(nu_hat)
         correction_scale_history.append(scale)

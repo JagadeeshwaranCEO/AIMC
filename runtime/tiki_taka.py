@@ -14,9 +14,10 @@ the current symmetry point, then applies a digital correction to
 re-center the effective symmetry point.
 """
 
-import numpy as np
-from typing import List, Tuple, Dict, Optional
 from dataclasses import dataclass
+from typing import Dict, List, Tuple
+
+import numpy as np
 
 
 @dataclass

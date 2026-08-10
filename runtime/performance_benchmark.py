@@ -10,18 +10,17 @@ Demonstrates the advantages of analog compute:
 Shows that ACR's runtime manages these advantages while handling
 the non-idealities that analog hardware introduces.
 """
-import time
-import numpy as np
-from typing import Dict, List, Tuple
-
-import sys
 import os
+import sys
+import time
+from typing import List, Tuple
+
+import numpy as np
+
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "runtime"))
 
-from emulator import AnalogCrossbar2D
-from device_manager import DeviceManager
-from scheduler import RuntimeScheduler
-from vcm import VirtualConductanceManager
+from runtime.emulator import AnalogCrossbar2D
+from runtime.vcm import VirtualConductanceManager
 
 
 class DigitalMatMul:

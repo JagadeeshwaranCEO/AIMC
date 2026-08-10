@@ -46,13 +46,14 @@
 
 ## E. Calibration Accuracy
 
-| Metric | Before | After |
-|--------|--------|-------|
-| Mean Conductance Error | 15.2% | 1.8% |
-| Standard Deviation | 8.4% | 2.1% |
-| Max Error | 28.6% | 4.3% |
+| Metric | Open-loop | Closed-loop |
+|--------|-----------|-------------|
+| Mean |error| | 7.3% | 0.50% |
+| Median |error| | — | 0.08% |
+| Max Error | 37.2% | 12.8% |
+| Improvement | — | 14.6× (mean), ~95× (median) |
 
-**Result:** Runtime compensation reduces conductance error from 15% to <2%, enabling reliable analog computation.
+**Result:** Closed-loop control reduces conductance error from 7.3% to 0.50% (mean), enabling reliable analog computation. Measured on 20 cells (4 targets × 5 seeds) with a DeviceProfiler-fitted profile. One of 20 cells hit the 50-pulse cap.
 
 ## F. Code Complexity
 
