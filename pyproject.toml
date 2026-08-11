@@ -33,7 +33,7 @@ dependencies = [
 
 [project.optional-dependencies]
 torch = ["torch>=2.0"]
-dashboard = ["streamlit>=1.30", "pandas>=2.0", "matplotlib>=3.7"]
+dashboard = ["streamlit>=1.30", "pandas>=2.0", "matplotlib>=3.10.9"]
 hardware = ["pyserial>=3.5"]
 dev = [
     "pytest>=7",
