@@ -9,7 +9,7 @@ What We've Built (COMPLETE):
 ├── PyTorch Bridge with Analog Training
 ├── Fault Injection & Tolerance
 ├── Adaptive Calibration (Self-Healing)
-├── Performance Benchmark (100x energy)
+├── Performance Benchmark (energy model projection)
 ├── Telemetry System (500+ events)
 ├── Streamlit Dashboard
 └── Professional README
@@ -167,7 +167,7 @@ Dashboard Features:
 Presentation Structure:
 ┌─────────────────────────────────────────────────────────┐
 │  1. Problem (30s)                                       │
-│     "Analog AI is 100x more efficient but unreliable"   │
+│     "Analog AI projects ~100x energy savings but is unreliable"   │
 │                                                         │
 │  2. Solution (60s)                                      │
 │     "AIMC provides hardware-agnostic runtime"           │
@@ -180,7 +180,7 @@ Presentation Structure:
 │     - Real-time dashboard                               │
 │                                                         │
 │  4. Results (30s)                                       │
-│     - 100x energy efficiency                            │
+│     - ~100x energy efficiency (model projection)                            │
 │     - Training convergence proven                       │
 │     - Hardware-agnostic (show RRAM/PCM/FeFET)           │
 └─────────────────────────────────────────────────────────┘
@@ -251,7 +251,7 @@ Day 3 (OPTIONAL):
 Hackathon Judges Will Love:
 ├── Technical Depth: 17 modules, 3500+ lines ✅
 ├── Innovation: First analog training runtime ✅
-├── Real-World Impact: 100x energy efficiency ✅
+├── Real-World Impact: 100x energy potential (model projection) ✅
 ├── Demo Quality: Live training + fault recovery ✅
 ├── Architecture: Clean, extensible, documented ✅
 └── Communication: Professional README + presentation 🔄

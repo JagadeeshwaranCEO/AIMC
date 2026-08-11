@@ -2,13 +2,17 @@
 ACR Performance Comparison - Digital vs Analog Computing
 
 Demonstrates the advantages of analog compute:
-- Energy efficiency (analog VMM uses 100x less energy)
+- Energy efficiency (analog VMM projects ~100x less energy, see note below)
 - Latency (single-cycle matrix multiply)
 - Parallelism (all rows compute simultaneously)
 - Area efficiency (analog cells are tiny)
 
 Shows that ACR's runtime manages these advantages while handling
 the non-idealities that analog hardware introduces.
+
+Energy numbers are an ILLUSTRATIVE MODEL, not measured values: ACR runs
+on a software emulator and no physical device energy was measured. See
+DIGITAL_MAC_ENERGY_PJ / ANALOG_MAC_ENERGY_PJ below for the assumptions.
 """
 import os
 import sys
@@ -21,6 +25,34 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "..", "runtime"))
 
 from runtime.emulator import AnalogCrossbar2D
 from runtime.vcm import VirtualConductanceManager
+
+# ---------------------------------------------------------------------------
+# Energy model assumptions (ILLUSTRATIVE — NOT measured)
+#
+# ACR currently runs on a software emulator; no physical device was
+# measured. These constants are assumed values chosen from the published
+# range of on-chip MAC energy estimates, so the model illustrates the
+# order of magnitude of the energy advantage AIMC promises. Replace with
+# measured values when physical hardware exists.
+#
+#   digital: 0.5 pJ/MAC — low end of conventional digital MAC costs;
+#            including DRAM data movement raises real costs to ~1-10 pJ/MAC
+#            (in-memory computing removes most of that movement).
+#   analog:  0.01 pJ/MAC — aggressive end of published RRAM-CIM results;
+#            measured RRAM-CIM chips report ~24 TOPS/W (~0.08 pJ/MAC at
+#            1.2 V) [1]; the 2020 Nature Nanotechnology review [2] surveys
+#            the field.
+#
+# [1] S. Yin, X. Sun, S. Yu, J.-s. Seo, "High-Throughput In-Memory
+#     Computing for Binary Deep Neural Networks with Monolithically
+#     Integrated RRAM and 90nm CMOS," arXiv:1909.07514, 2019.
+# [2] A. Sebastian, M. Le Gallo, R. Khaddam-Aljameh, E. Eleftheriou,
+#     "Memory devices and applications for in-memory computing,"
+#     Nature Nanotechnology, vol. 15, pp. 529-544, 2020.
+# ---------------------------------------------------------------------------
+
+DIGITAL_MAC_ENERGY_PJ = 0.5
+ANALOG_MAC_ENERGY_PJ = 0.01
 
 
 class DigitalMatMul:
@@ -102,14 +134,16 @@ class PerformanceBenchmark:
             }
 
     def benchmark_energy(self, sizes: List[Tuple[int, int, int]]):
-        print("\n2. Energy Efficiency Estimate")
+        print("\n2. Energy Efficiency — ILLUSTRATIVE MODEL (not measured)")
+        print("   Assumptions: digital 0.5 pJ/MAC, analog 0.01 pJ/MAC")
+        print("   (see module header for sources; NOT a hardware measurement)")
         print("=" * 60)
         print(f"{'Size':<20} {'Digital (pJ)':<15} {'Analog (pJ)':<15} {'Efficiency':<10}")
         print("-" * 60)
 
         for rows, inner, cols in sizes:
-            digital_energy = rows * cols * 2 * 0.5
-            analog_energy = rows * cols * 0.01
+            digital_energy = rows * cols * 2 * DIGITAL_MAC_ENERGY_PJ
+            analog_energy = rows * cols * ANALOG_MAC_ENERGY_PJ
             efficiency = digital_energy / analog_energy
 
             print(f"{rows}x{cols:<16} {digital_energy:<15.1f} {analog_energy:<15.1f} {efficiency:<10.0f}x")
@@ -118,6 +152,7 @@ class PerformanceBenchmark:
                 "digital_pJ": digital_energy,
                 "analog_pJ": analog_energy,
                 "efficiency": efficiency,
+                "measured": False,
             }
 
     def benchmark_noise_impact(self, layers: List[Tuple[int, int]], noise_levels: List[float]):
@@ -189,7 +224,8 @@ class PerformanceBenchmark:
         print("KEY INSIGHTS")
         print("=" * 60)
         print("1. Analog VMM achieves single-cycle matrix multiply")
-        print("2. Energy efficiency: 100x less than digital MAC operations")
+        print("2. Energy model projects ~100x less energy per MAC than digital")
+        print("   (ILLUSTRATIVE assumptions — not a hardware measurement)")
         print("3. Noise provides implicit regularization for training")
         print("4. ACR runtime manages non-idealities transparently")
         print("5. Same PyTorch API - zero code changes for analog acceleration")

@@ -131,7 +131,7 @@ def main():
     print(f"  Analog Test Accuracy:  {a_hist['test'][-1]:.2%}")
     print("  ✓ Analog training CONVERGES!")
     print("  ✓ Analog noise acts as regularization")
-    print("  ✓ 100x energy efficiency maintained")
+    print("  ✓ Energy model projects ~100x efficiency (illustrative, not measured)")
     print("=" * 60)
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))

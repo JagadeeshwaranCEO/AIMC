@@ -13,7 +13,7 @@
 ## Problem Statement
 
 Analog in-memory computing (AIMC) using RRAM, PCM, and FeFET devices promises:
-- 100× energy efficiency over digital
+- ~100× energy efficiency over digital (published AIMC projections; ACR's own numbers are a model, not a measurement)
 - 1000× speedup for matrix multiplication
 - Brain-like computation
 
@@ -181,12 +181,12 @@ FeFET      29.82%     90.77%     99.28%     99.49%
 ```
 Size      Digital (pJ)    Analog (pJ)    Efficiency
 --------------------------------------------------
-32x32     1024.0          10.2           100x
-64x64     4096.0          41.0           100x
-128x128   16384.0         163.8          100x
-256x256   65536.0         655.4          100x
+32x32     1024.0          10.2           100x (model)
+64x64     4096.0          41.0           100x (model)
+128x128   16384.0         163.8          100x (model)
+256x256   65536.0         655.4          100x (model)
 ```
-**Status:** ✅ VERIFIED (analytical model)
+**Status:** ⚠️ ILLUSTRATIVE MODEL (assumed constants, not measured)
 
 ### 3. Calibration Error
 ```
@@ -380,7 +380,7 @@ acr/
 **The future of computing is analog. ACR makes it accessible.**
 
 This is not just software - it's the foundation for a new computing paradigm that will:
-- Enable 100× energy efficiency
+- Enable ~100× energy efficiency (published AIMC projections)
 - Provide 1000× speedup for AI
 - Make analog computing accessible to every developer
 - Disrupt the $15B analog AI market by 2031

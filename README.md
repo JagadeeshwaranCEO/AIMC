@@ -14,7 +14,7 @@
 
 ## What This Is
 
-Analog in-memory computing (AIMC) performs matrix-vector multiplication in a single physical step by applying voltages to a crossbar of programmable conductances. This is potentially **100x more energy-efficient** than digital MAC operations.
+Analog in-memory computing (AIMC) performs matrix-vector multiplication in a single physical step by applying voltages to a crossbar of programmable conductances. Published AIMC results project up to **~100x energy savings** over digital MAC operations (e.g., [24 TOPS/W measured RRAM-CIM](https://arxiv.org/abs/1909.07514)); ACR's own energy numbers are an illustrative model, not a hardware measurement.
 
 However, analog hardware faces persistent challenges:
 - **Device variability**: Every cell behaves differently
@@ -159,11 +159,11 @@ Same code works across device types:
 | PCM | 99.76% | 100 ns | 2.0 pJ | 7.82% |
 | FeFET | 99.49% | 5 ns | 0.01 pJ | 0.78% |
 
-### Energy Efficiency
+### Energy Efficiency (illustrative model, not measured)
 
-| Operation | Digital | Analog | Improvement |
+| Operation | Digital | Analog | Projection |
 |-----------|---------|--------|-------------|
-| VMM (128×128) | 16,384 pJ | 163.8 pJ | **100x** |
+| VMM (128×128) | 16,384 pJ | 163.8 pJ | **~100x** (assumed 0.5 vs 0.01 pJ/MAC) |
 
 ---
 
@@ -214,7 +214,7 @@ If analog hardware achieves its projected efficiency and can be deployed with ro
 
 ### Energy Efficiency
 
-- AI inference energy could decrease by **100x**
+- AI inference energy could decrease by **up to ~100x** (published AIMC projections; not yet measured by ACR)
 - Training costs could decrease significantly
 - Edge AI becomes viable for complex models
 

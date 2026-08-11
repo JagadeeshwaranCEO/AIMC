@@ -74,7 +74,7 @@ AnalogCrossbar2D (software emulator)
 | RRAM training accuracy (epoch 15) | 98.56% |
 | PCM training accuracy (epoch 15) | 99.76% |
 | FeFET training accuracy (epoch 15) | 99.49% |
-| Energy efficiency vs digital | 100× (all matrix sizes) |
+| Energy efficiency vs digital | ~100× model projection (illustrative, not measured) |
 | Sparse probe speedup | 20× at 5% probe fraction |
 | Code portability | Same code, 3 devices, zero changes |
 | Tests passing | 232/232 across 9 test files |

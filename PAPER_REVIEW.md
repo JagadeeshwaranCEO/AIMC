@@ -91,7 +91,7 @@ Remove "aims to" - it weakens the claim. You built it.
 > "The prototype demonstrates:
 > - Training convergence: 100% accuracy achieved in 3 epochs on emulated analog hardware
 > - Multi-architecture support: Identical code executes on RRAM, PCM, and FeFET models with >98% accuracy
-> - Energy efficiency: 100x reduction in energy per VMM operation compared to digital implementation
+> - Energy efficiency: 100x projected reduction in energy per VMM operation (illustrative model, not measured)
 > - Calibration accuracy: Conductance error reduced from 15% to <2% after runtime compensation"
 
 ### Section V (Significance)
@@ -136,7 +136,7 @@ Metric                    | Value
 --------------------------|--------
 Training convergence      | 100% in 3 epochs
 Multi-architecture        | >98% accuracy
-Energy efficiency         | 100x improvement
+Energy efficiency         | 100x improvement (model projection)
 Calibration accuracy      | <2% error
 代码行数 (Lines of code)   | 8,500+
 模块数量 (Modules)         | 30+

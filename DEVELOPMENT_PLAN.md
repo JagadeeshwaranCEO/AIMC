@@ -217,14 +217,15 @@ python experiments/training_convergence.py
 # Training converged in 3 epochs
 ```
 
-### Claim: "100× energy improvement"
+### Claim: "~100× energy improvement (model projection)"
 **Validation:**
 ```bash
 python experiments/energy_efficiency.py
 # Expected output:
 # Digital energy per VMM: 100 nJ
 # Analog energy per VMM: 1 nJ
-# Improvement: 100×
+# Projection: ~100×
+# NOTE: illustrative model (assumed constants); no hardware measured
 ```
 
 ### Claim: ">98% multi-architecture accuracy"

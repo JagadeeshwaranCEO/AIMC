@@ -308,16 +308,23 @@ The only difference is the device type parameter passed to `ACRRuntime.connect()
 
 ### D. Energy Efficiency
 
-**Setup:** Analytical model using published device parameters for RRAM (0.5 pJ/cell), PCM (2.0 pJ/cell), and digital baseline (0.1 pJ/MAC, 8-bit).
+**Setup:** Illustrative analytical model (not a hardware measurement) with
+assumed per-MAC energies in the published range for analog cells and a
+conventional digital baseline. Assumptions: digital 0.1 pJ/MAC (8-bit),
+RRAM 0.5 pJ/MAC, PCM 2.0 pJ/MAC, FeFET 0.01 pJ/MAC. These are model
+constants, not measurements; published measured RRAM-CIM chips report
+~24 TOPS/W (~0.08 pJ/MAC) [16].
 
 | Matrix Size | Digital (pJ) | Analog (pJ) | Efficiency |
 |-------------|-------------|-------------|------------|
-| 32×32 | 1,024.0 | 10.2 | 100× |
-| 64×64 | 4,096.0 | 41.0 | 100× |
-| 128×128 | 16,384.0 | 163.8 | 100× |
-| 256×256 | 65,536.0 | 655.4 | 100× |
+| 32×32 | 1,024.0 | 10.2 | 100× (model) |
+| 64×64 | 4,096.0 | 41.0 | 100× (model) |
+| 128×128 | 16,384.0 | 163.8 | 100× (model) |
+| 256×256 | 65,536.0 | 655.4 | 100× (model) |
 
-The 100× energy advantage is constant across matrix size because both digital and analog scale linearly with the number of multiply-accumulate operations.
+The ~100× projection is constant across matrix size because both digital
+and analog scale linearly with the number of multiply-accumulate
+operations.
 
 **Note:** This is a hardware-level projection based on published device parameters, not a runtime contribution. The runtime's contribution to energy efficiency is through reduced calibration overhead (Section V-A) and sparse probe readout (Section V-E).
 
@@ -492,3 +499,4 @@ The authors thank the anonymous reviewer whose feedback significantly improved t
 [14] AMD, "ROCm: Open software platform for GPU computing," https://rocm.docs.amd.com, 2023.
 
 [15] The Khronos Group, "Vulkan: Cross-platform 3D graphics and compute API," https://www.vulkan.org, 2016.
+[16] S. Yin, X. Sun, S. Yu, and J.-s. Seo, "High-throughput in-memory computing for binary deep neural networks with monolithically integrated RRAM and 90 nm CMOS," arXiv:1909.07514, 2019.

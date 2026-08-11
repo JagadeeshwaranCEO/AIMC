@@ -222,13 +222,15 @@ def demo_multi_architecture():
     print("\n  ✓ All devices produce similar output")
 
 def demo_efficiency():
-    """Demo 6: Energy Efficiency"""
-    print_header("DEMO 6: ENERGY EFFICIENCY")
-    print("100x more efficient than digital")
+    """Demo 6: Energy Efficiency (illustrative model — not measured)"""
+    print_header("DEMO 6: ENERGY EFFICIENCY (ILLUSTRATIVE MODEL)")
+    print("Model projection (digital 0.5 pJ/MAC vs analog 0.01 pJ/MAC")
+    print("assumptions; no physical hardware measured — see")
+    print("runtime/performance_benchmark.py header for sources)")
     
     sizes = [32, 64, 128]
     
-    print(f"\n  {'Size':<10} {'Digital (pJ)':<15} {'Analog (pJ)':<15} {'Improvement':<15}")
+    print(f"\n  {'Size':<10} {'Digital (pJ)':<15} {'Analog (pJ)':<15} {'Projection':<15}")
     print("  " + "-" * 55)
     
     for size in sizes:
@@ -238,7 +240,7 @@ def demo_efficiency():
         
         print(f"  {size}x{size:<6} {digital:<15.1f} {analog:<15.1f} {improvement:<15.0f}x")
     
-    print("\n  ✓ 100x energy efficiency confirmed")
+    print("\n  ✓ Energy model projects ~100x efficiency (illustrative, not measured)")
 
 def main():
     print("\n" + "=" * 60)
@@ -275,7 +277,7 @@ def main():
   ✓ Runtime Services: Intelligent decisions
   ✓ VMM: Physical computation works
   ✓ Multi-Architecture: RRAM, PCM, FeFET all work
-  ✓ Efficiency: 100x improvement over digital
+  ✓ Efficiency: ~100x projected (illustrative model, not measured)
   
   Total time: {elapsed:.1f} seconds
   

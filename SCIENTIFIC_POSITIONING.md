@@ -330,7 +330,9 @@ Energy per matrix-vector multiplication (64×64):
   Analog (simulated): 41 pJ
   Ratio: 100×
 
-BUT: This is hardware capability, not runtime contribution
+BUT: This is an illustrative model (assumed 0.5 vs 0.01 pJ/MAC),
+NOT a hardware measurement — no physical device energy was measured.
+It is also hardware capability, not runtime contribution.
 ```
 
 ### What the Runtime Actually Improves

@@ -2,7 +2,7 @@
 
 **Analog Compute Runtime (ACR): A Hardware-Agnostic Runtime for Reliable Analog In-Memory Computing**
 
-Jagadeeshwaran E¹ (Team Lead), Naveen Kumaran P¹, Kaarthik Saai B V¹
+Jagadeeshwaran E¹ (Team Lead), Naveen Kumaran P¹.
 ¹[Department, College Name]
 
 ---
@@ -29,7 +29,7 @@ These results support the central claim that unreliable analog memory can be mad
 | Open-loop error (mismatched) | 20.4% | closed_loop.py demo | ✅ |
 | Closed-loop error (matched) | 0.50% mean / 0.08% median | 20-cell sweep | ✅ |
 | Closed-loop error (mismatched) | 0.07% raw | closed_loop.py demo | ✅ |
-| Energy efficiency | 100× | performance_benchmark.py | ✅ |
+| Energy efficiency | ~100× (model projection) | performance_benchmark.py — illustrative, not measured | ⚠️ Model |
 | Multi-architecture accuracy | >98% | device_comparison_fast.py | ✅ |
 | Total lines of code | 9,583 | wc -l | ✅ |
 | Tests passing | 85/85 (100%) | test_comprehensive.py | ✅ |
@@ -51,7 +51,7 @@ These results support the central claim that unreliable analog memory can be mad
 
 **The real results are strong enough.** You don't need fabricated numbers:
 - 7.3% → 0.50% (mean) with closed-loop control is a genuinely strong finding
-- 100× energy improvement is theoretically sound
+- ~100× energy improvement is a literature-grounded model projection (not a measured result)
 - >98% accuracy across RRAM/PCM/FeFET validates hardware-agnostic design
 
 **Use these numbers. They're real and verifiable.**

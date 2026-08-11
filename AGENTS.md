@@ -119,5 +119,6 @@ make clean             # remove caches
 ## Git Conventions
 
 - Commits: `feat:`, `docs:`, `fix:` prefix style
-- Branch: `master` (main branch)
+- Branches: `main` is the GitHub default; `master` is kept in sync
+  (push both: `git push origin master main`)
 - Remote: `https://github.com/JagadeeshwaranCEO/AIMC.git`

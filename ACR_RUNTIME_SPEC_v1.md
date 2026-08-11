@@ -545,18 +545,24 @@ The following are NOT guaranteed:
 | Read | O(rows × cols) | Per-cell read |
 | Step time | O(rows × cols) | Per-cell drift update |
 
-### 10.2 Energy Model (Simulated)
+### 10.2 Energy Model (Simulated — illustrative, not measured)
 
-Based on published device characteristics:
+⚠️ No physical device energy has been measured. The table uses assumed
+constants (0.5 pJ/MAC digital, 0.01 pJ/MAC analog) documented in
+`runtime/performance_benchmark.py`, chosen from the published range of
+on-chip MAC energy estimates. It illustrates the order of magnitude AIMC
+promises; it is not a measured result.
 
 | Device | Energy/VMM (128×128) | Relative to Digital |
 |--------|---------------------|-------------------|
 | Digital | 16,384 pJ | 1× |
-| RRAM | 163.8 pJ | 100× |
-| PCM | 655.4 pJ | 25× |
-| FeFET | 3.3 pJ | 5000× |
+| RRAM | 163.8 pJ | 100× (model) |
+| PCM | 655.4 pJ | 25× (model) |
+| FeFET | 3.3 pJ | 5000× (model) |
 
-**Note:** These are hardware-level physics, not runtime contribution. Runtime energy overhead is additive and scales with calibration frequency.
+**Note:** These are illustrative device-physics assumptions, not runtime
+contribution. Runtime energy overhead is additive and scales with
+calibration frequency.
 
 ### 10.3 Scaling Characteristics
 

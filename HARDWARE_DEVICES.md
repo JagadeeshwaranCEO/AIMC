@@ -1,5 +1,19 @@
 # External Devices for ACR — Unrealistic Level
 
+> ## ⚠️ READ THIS FIRST — NOT A PURCHASE RECOMMENDATION
+>
+> This document is a **capability reference only**. It lists what physical
+> hardware *could* be added later, and it is deliberately titled
+> "Unrealistic Level" — these purchases are **not planned, not required,
+> and not recommended** for the current project phase.
+>
+> **Current status:** ACR is 100% software emulation. Every verified result
+> in this repository (calibration, drift compensation, training
+> convergence, CI) was produced without any physical hardware and needs
+> none to reproduce. **No money should be spent on this list.** If the
+> project later earns a hardware phase, this list is only a starting
+> point for *researching* options — revisit it then.
+
 ## Tier 1: Must-Have (Makes it credible)
 
 | Device | Purpose | Cost (₹) | Where to Get |

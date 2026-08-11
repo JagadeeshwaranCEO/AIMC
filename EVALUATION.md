@@ -35,14 +35,16 @@
 
 **Result:** Identical ACR code executes across RRAM, PCM, and FeFET with >98% accuracy, validating hardware-agnostic design.
 
-## D. Energy Efficiency
+## D. Energy Efficiency (illustrative model, not measured)
 
 | Implementation | Energy/VMM | Relative |
 |----------------|------------|----------|
 | Digital (CPU) | 100 nJ | 1× |
-| ACR (Analog) | 1 nJ | 100× |
+| ACR (Analog) | 1 nJ | 100× (model) |
 
-**Result:** ACR achieves 100× energy reduction per vector-matrix multiplication compared to digital implementation.
+**Result:** ACR's energy model projects ~100× reduction per vector-matrix
+multiplication (assumed constants, illustrative — no physical hardware was
+measured).
 
 ## E. Calibration Accuracy
 

@@ -34,21 +34,28 @@ FeFET      29.82%     90.77%     99.28%     99.49%
 **Claim:** All devices achieve >98% accuracy by epoch 10.
 **Status:** ✅ VERIFIED
 
-### 2. Energy Efficiency
+### 2. Energy Efficiency — ILLUSTRATIVE MODEL (not measured)
 
 Source: `runtime/performance_benchmark.py`
+
+⚠️ **This is a model, not a measurement.** ACR runs on a software emulator;
+no physical device energy was measured. The model assumes 0.5 pJ/MAC
+digital vs 0.01 pJ/MAC analog — constants chosen from the published range
+of on-chip MAC energy estimates (assumptions and literature sources are
+documented in the `performance_benchmark.py` header). The ratio is a
+projection of the order of magnitude AIMC promises, not a measured result.
 
 ```
 Size      Digital (pJ)    Analog (pJ)    Efficiency
 --------------------------------------------------
-32x32     1024.0          10.2           100x
-64x64     4096.0          41.0           100x
-128x128   16384.0         163.8          100x
-256x256   65536.0         655.4          100x
+32x32     1024.0          10.2           100x   (model projection)
+64x64     4096.0          41.0           100x   (model projection)
+128x128   16384.0         163.8          100x   (model projection)
+256x256   65536.0         655.4          100x   (model projection)
 ```
 
-**Claim:** 100x energy improvement over digital.
-**Status:** ✅ VERIFIED (analytical model, not measured)
+**Claim:** Energy model projects ~100x improvement over digital MAC operations.
+**Status:** ⚠️ ILLUSTRATIVE MODEL — not measured; assumptions stated in code header
 
 ### 3. Closed-Loop Calibration Error
 
@@ -123,7 +130,7 @@ FeFET drift:  0.78%
 | Paper Claim | Reality | Verdict |
 |-------------|---------|---------|
 | >98% multi-architecture accuracy | >98% across RRAM/PCM/FeFET | ✅ Verified |
-| 100x energy improvement | 100x (analytical model) | ✅ Verified |
+| ~100x energy improvement | ~100x (illustrative model, not measured) | ⚠️ Model |
 | <4% calibration error | 7.3% open-loop, 0.50% closed-loop (mean; median 0.08%) | ✅ Verified |
 | 85+ tests passing | 226/226 tests passing | ✅ Understated |
 | Training in ~10 epochs | ~10 epochs for convergence | ✅ Accurate |
@@ -149,7 +156,7 @@ FeFET drift:  0.78%
 **What's real:**
 - 15,755 lines of code
 - 232/232 tests passing (9 test files)
-- 100x energy improvement (analytical model)
+- ~100x energy improvement (illustrative model, not measured)
 - >98% accuracy across RRAM/PCM/FeFET
 - 7.3% open-loop calibration error
 - Closed-loop reduces error to 0.50% (mean; median 0.08%)

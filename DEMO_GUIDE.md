@@ -37,7 +37,7 @@ All 6 tests passed!
 ### Act 1: The Problem (1 minute)
 
 **Say this:**
-> "Every AI chip today wastes 99% of its energy moving data between memory and processor. This is called the von Neumann bottleneck. The solution exists: compute directly in memory using analog properties. This is 100x more energy efficient. But no one can use it because analog hardware is fundamentally broken - cells drift, manufacturing varies, noise corrupts."
+> "Every AI chip today wastes most of its energy moving data between memory and processor. This is called the von Neumann bottleneck. The solution exists: compute directly in memory using analog properties — published AIMC results project roughly 100x energy savings. But no one can use it because analog hardware is fundamentally broken - cells drift, manufacturing varies, noise corrupts. Our runtime fixes that in software. (Our own energy numbers are a model projection, not a hardware measurement — we run on an emulator.)"
 
 **Show this:**
 ```bash
@@ -47,7 +47,7 @@ python runtime/performance_benchmark.py
 **Point to the output:**
 - Digital VMM: 16,384 pJ
 - Analog VMM: 163.8 pJ
-- **100x improvement**
+- **~100x improvement (model projection, not measured)**
 
 ---
 
@@ -187,9 +187,9 @@ FeFET  | 99.49%   | 5 ns   | 0.01 pJ| 0.78%
 ```
 Operation     | Digital  | Analog   | Improvement
 --------------|----------|----------|------------
-VMM (128×128) | 16,384 pJ| 163.8 pJ | 100x
+VMM (128×128) | 16,384 pJ| 163.8 pJ | ~100x (model)
 ```
-**Talking point:** "100x more energy efficient."
+**Talking point:** "~100x projected energy efficiency — illustrative model, not a hardware measurement."
 
 ---
 
@@ -232,7 +232,7 @@ streamlit run dashboard/app.py
 
 ### Q: "What's the real-world impact?"
 
-**A:** "If analog hardware achieves its projected efficiency, our runtime enables it. The 100x energy improvement becomes accessible to every AI developer."
+**A:** "If analog hardware achieves its projected efficiency, our runtime enables it. The projected ~100x energy improvement (per published AIMC results) becomes accessible to every AI developer."
 
 ### Q: "Why should we fund this?"
 

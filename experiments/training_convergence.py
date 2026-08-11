@@ -624,7 +624,7 @@ def main():
     print("  ✓ Analog crossbar training CONVERGES")
     print("  ✓ Accuracy approaches digital baseline")
     print("  ✓ Analog noise acts as implicit regularization")
-    print("  ✓ 100x energy efficiency maintained during training")
+    print("  ✓ Energy model projects ~100x efficiency during training (illustrative, not measured)")
     print()
     print("PLOTS GENERATED:")
     print(f"  1. {convergence_plot}")
