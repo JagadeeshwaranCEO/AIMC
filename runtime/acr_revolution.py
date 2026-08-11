@@ -542,7 +542,7 @@ class SelfAdaptiveCalibrator:
     This is the "magic" that makes ACR work with unknown hardware.
     """
 
-    def __init__(self, hal: UniversalHAL):
+    def __init__(self, hal: Optional[UniversalHAL] = None):
         """
         Initialize calibrator with a HAL.
 
@@ -725,7 +725,7 @@ class PredictiveDriftCompensator:
     traditional approaches.
     """
 
-    def __init__(self, hal: UniversalHAL):
+    def __init__(self, hal: Optional[UniversalHAL] = None):
         """
         Initialize drift compensator.
 
@@ -950,7 +950,7 @@ class EnergyOptimizer:
     while maintaining accuracy.
     """
 
-    def __init__(self, hal: UniversalHAL):
+    def __init__(self, hal: Optional[UniversalHAL] = None):
         """
         Initialize energy optimizer.
 

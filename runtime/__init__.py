@@ -5,6 +5,13 @@ A hardware-agnostic runtime that provides deterministic software semantics
 over nondeterministic analog memory hardware (RRAM, PCM, FeFET).
 """
 
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("acr-runtime")
+except PackageNotFoundError:  # editable/source checkout without install
+    __version__ = "1.1.0"
+
 from runtime.acr_runtime import ACRRuntime
 from runtime.adaptive_calibration import AdaptiveCalibrationEngine
 from runtime.analog_virtual_memory import AnalogVirtualMemory
@@ -85,4 +92,27 @@ __all__ = [
     "AdaptiveCalibrationEngine", "AnalogVirtualMemory",
     "AnalogRuntimeOptimizer", "RuntimeTelemetry",
     "ACRRuntime",
+]
+
+# Structured configuration and error contract
+from runtime.config import ACRConfig
+from runtime.exceptions import (
+    ACRCalibrationError,
+    ACRConfigurationError,
+    ACRConnectionError,
+    ACRDeviceError,
+    ACRError,
+    ACRInstructionError,
+    ACRTileError,
+)
+
+__all__ += [
+    "ACRConfig",
+    "ACRError",
+    "ACRCalibrationError",
+    "ACRConfigurationError",
+    "ACRConnectionError",
+    "ACRDeviceError",
+    "ACRInstructionError",
+    "ACRTileError",
 ]

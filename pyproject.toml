@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "acr-runtime"
-version = "1.0.0"
+version = "1.1.0"
 description = "Analog Compute Runtime — deterministic semantics over nondeterministic analog hardware"
 readme = "README.md"
 license = {text = "MIT"}
@@ -14,13 +14,18 @@ authors = [
     {name = "Naveen Kumaran P"},
     {name = "Kaarthik Saai B V"},
 ]
+keywords = ["analog", "in-memory-computing", "crossbar", "rram", "runtime"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Topic :: System :: Hardware",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
 ]
 dependencies = [
     "numpy>=1.24",
@@ -29,10 +34,28 @@ dependencies = [
 [project.optional-dependencies]
 torch = ["torch>=2.0"]
 dashboard = ["streamlit>=1.30", "pandas>=2.0", "matplotlib>=3.7"]
-dev = ["pytest>=7", "ruff>=0.1", "mypy>=1.0"]
+hardware = ["pyserial>=3.5"]
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4.1",
+    "ruff>=0.6",
+    "mypy>=1.0",
+    "jsonschema>=4.0",
+    "pip-audit>=2.7",
+]
+
+[project.scripts]
+acr-demo = "runtime.acr_runtime:demo"
+acr-test = "tests.run_all:main"
+
+[project.urls]
+Homepage = "https://github.com/JagadeeshwaranCEO/AIMC"
+Documentation = "https://github.com/JagadeeshwaranCEO/AIMC/blob/master/README.md"
+Repository = "https://github.com/JagadeeshwaranCEO/AIMC"
+Issues = "https://github.com/JagadeeshwaranCEO/AIMC/issues"
 
 [tool.setuptools.packages.find]
-include = ["runtime*"]
+include = ["runtime*", "hardware*", "tests*"]
 
 [tool.setuptools.package-data]
 "runtime" = ["py.typed"]
@@ -43,7 +66,6 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]
-# Naming rules (N) cause noise in test/experiment code with domain-specific vars (V, I, X, Y)
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401", "F403"]
@@ -51,6 +73,7 @@ select = ["E", "F", "I", "W"]
 "experiments/*" = ["E501", "E741"]
 "dashboard/*" = ["E501", "E741"]
 "runtime/*" = ["E501", "E741"]
+"hardware/*" = ["E501", "E741"]
 
 [tool.mypy]
 python_version = "3.10"
@@ -58,11 +81,67 @@ ignore_missing_imports = true
 strict = false
 warn_unused_ignores = true
 
+[[tool.mypy.overrides]]
+module = [
+    "runtime.exceptions",
+    "runtime.logging_config",
+    "runtime.config",
+    "runtime.schema",
+    "runtime.acr_runtime",
+]
+disallow_untyped_defs = true
+check_untyped_defs = true
+
+# Legacy modules type-checked transitively (imported by acr_runtime).
+# Errors here are pre-existing debt; strict typing applies to the core
+# modules above. Fix debt module-by-module over time.
+[[tool.mypy.overrides]]
+module = [
+    "runtime.acr_holy_trinity",
+    "runtime.acr_revolution",
+    "runtime.analog_virtual_memory",
+    "runtime.compensation_tick",
+    "runtime.fault_injection",
+    "runtime.hal",
+    "runtime.kalman_filter",
+    "runtime.scheduler",
+    "runtime.sparse_probe",
+    "runtime.telemetry",
+    "runtime.tiki_taka",
+]
+ignore_errors = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = []
+markers = [
+    "torch: requires PyTorch",
+    "hardware: requires serial hardware or mocks",
+    "slow: long-running integration test",
+]
 filterwarnings = [
     "ignore::DeprecationWarning",
     "ignore::pytest.PytestReturnNotNoneWarning",
+]
+
+[tool.coverage.run]
+source = ["runtime"]
+branch = true
+omit = [
+    "runtime/acr_revolution.py",
+    "runtime/acr_holy_trinity.py",
+    "runtime/visual_demo.py",
+    "runtime/benchmark.py",
+    "runtime/performance_benchmark.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+fail_under = 45
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
 ]

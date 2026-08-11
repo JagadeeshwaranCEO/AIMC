@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB.svg?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![Tests](https://img.shields.io/badge/Tests-235%20Passing-brightgreen.svg?style=flat-square)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-361%20Passing-brightgreen.svg?style=flat-square)](tests/)
 
 </div>
 
@@ -90,6 +90,7 @@ These components are **working today** and can be demonstrated:
 | **Device Comparison** | Compares RRAM, PCM, FeFET characteristics | `experiments/device_comparison.py` |
 | **Multi-Architecture Validation** | Same code works across device types | `experiments/device_comparison.py` |
 | **Integration Tests** | 235 tests across 9 files, regression-guarded headline | `tests/run_all.py` |
+| **Unit/Contract Tests** | 126 pytest tests, 45% coverage gate, CI-enforced | `tests/test_*.py` (pytest) |
 
 ### Verified Results
 
@@ -103,7 +104,7 @@ Every number below is reproducible from this repository and enforced by an autom
 | Compensation Tick overhead | **20× reduction** vs full verify-write (sparse probe, ~5% of cells) | `live_demo.py` step 5 |
 | Calibration time | manual 2–4 weeks → **10 minutes** (100–200×) | auto-calibrate path |
 | Multi-architecture | **>98% classification accuracy on RRAM, PCM, FeFET**, zero code changes | `tests/test_critical.py` |
-| Test suite | **235 tests, 9/9 files green**; headline claim regression-guarded | `tests/run_all.py` |
+| Test suite | **361 tests green** (235 legacy + 126 pytest); headline claim regression-guarded | `tests/run_all.py` + pytest |
 
 The calibration headline is locked by `test_headline_calibration_claim` — if a future
 change ever breaks it, the suite fails before it is presented.
@@ -243,8 +244,24 @@ pip install -e ".[torch,dashboard,dev]"
 # Run the full test suite (235 tests, 9 files)
 python tests/run_all.py
 
-# Run the fail-safe live demo (7 steps, ~0.7 s)
-python live_demo.py
+# Installed CLI entry points (from pip install)
+acr-demo    # unified runtime demo
+acr-test    # test suite runner (skips torch tests if PyTorch absent)
+
+# Zero-install demo: works from a bare clone (numpy only)
+python3 live_demo.py
+
+# Run the pytest suite with the 45% coverage gate (126 tests)
+python -m pytest tests/test_exceptions.py tests/test_config.py \
+  tests/test_schema_contract.py tests/test_hardware_mock.py \
+  tests/test_runtime.py tests/test_2d_mvm.py \
+  tests/test_pulse_compiler.py tests/test_pulse_compiler_improved.py \
+  tests/test_core_units.py --cov=runtime --cov-fail-under=45
+
+# Lint and type-check the core modules (CI-enforced)
+ruff check runtime/ tests/ experiments/ dashboard/ hardware/
+mypy runtime/exceptions.py runtime/logging_config.py \
+  runtime/config.py runtime/schema.py runtime/acr_runtime.py
 
 # Run training convergence proof
 python experiments/training_proof.py

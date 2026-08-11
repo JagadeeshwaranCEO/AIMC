@@ -8,6 +8,7 @@ Usage:
 """
 
 import argparse
+import importlib.util
 import os
 import subprocess
 import sys
@@ -33,11 +34,7 @@ ALL_TESTS = CORE_TESTS + FULL_TESTS
 
 
 def has_torch():
-    try:
-        import torch
-        return True
-    except ImportError:
-        return False
+    return importlib.util.find_spec("torch") is not None
 
 
 def run_test(filename, verbose=False, required_dep=None):

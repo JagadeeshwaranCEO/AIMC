@@ -573,12 +573,21 @@ Based on published device characteristics:
 
 ### 11.1 Error Classification
 
-| Error Type | Mechanism | Recovery |
+All public APIs raise subclasses of `ACRError`, which itself subclasses
+`RuntimeError` — so callers that historically caught `RuntimeError` continue
+to work unchanged.
+
+| Error Type | Exception | Recovery |
 |-----------|-----------|----------|
-| Precondition | `RuntimeError` | Fix state (connect/calibrate) |
+| Not connected | `ACRConnectionError` | Call `connect()` |
+| Invalid config/device | `ACRConfigurationError` | Fix configuration |
+| Calibration required/failed | `ACRCalibrationError` | Call `calibrate()` |
+| Tile allocation/lookup | `ACRTileError` | Free tiles or scale down |
+| Unsupported device | `ACRDeviceError` | Use a supported device type |
+| Invalid instruction | `ACRInstructionError` | Fix ISA instruction |
+| Precondition (legacy) | `RuntimeError` | Fix state (connect/calibrate) |
 | Shape mismatch | `ValueError` | Fix dimensions |
 | Device failure | Return `False` | Retry or remap |
-| Out of tiles | `RuntimeError` | Free tiles or scale down |
 
 ### 11.2 Error Codes (Future)
 
@@ -591,6 +600,24 @@ Reserved for future structured error handling:
 | `E_SHAPE_MISMATCH` | Weight/crossbar dimension mismatch |
 | `E_WRITE_FAILED` | Cell programming failed |
 | `E_OUT_OF_TILES` | No free tiles available |
+
+### 11.3 Configuration
+
+Runtime configuration is available via the `ACRConfig` dataclass
+(`runtime/config.py`), with three sources merged in order:
+
+1. **Defaults** — built-in values (seed 42, 16×16 tiles, etc.)
+2. **Environment** — `ACR_SEED`, `ACR_ROWS`, `ACR_COLS`,
+   `ACR_CHARACTERIZATION_PULSES`, `ACR_DRIFT_PROBE_DT`
+3. **File** — `ACRConfig.from_file(path)` reads JSON; unknown keys are kept
+   in `extra` without error
+
+`ACRConfig.merge(other)` overlays another config without mutating the
+original. Malformed environment values or JSON raise `ACRConfigurationError`
+(never bare `ValueError`).
+
+Device profiles are validated against `schemas/device_profile.schema.json`
+via `runtime/schema.py`; a profile missing any required field is rejected.
 
 ---
 
@@ -644,6 +671,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "runtime"))
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1 | 2026-08-11 | Structured exception hierarchy (`ACRError` subclasses, all `RuntimeError`-compatible); `ACRConfig` dataclass (env/file/merge); JSON-schema validation of device profiles; `__version__` from package metadata |
 | 1.0 | 2026-07-26 | Initial specification |
 
 ---

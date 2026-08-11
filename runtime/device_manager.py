@@ -8,6 +8,7 @@ thermal metrics, and allocation state - similar to a CUDA device manager.
 from typing import Dict, List
 
 from runtime.emulator import AnalogCrossbar2D
+from runtime.exceptions import ACRTileError
 
 
 class DeviceManager:
@@ -55,12 +56,14 @@ class DeviceManager:
                 info["allocated"] = True
                 self.stats["total_allocations"] += 1
                 return tile_id
-        raise RuntimeError("Out of hardware crossbar tiles!")
+        raise ACRTileError("Out of hardware crossbar tiles!")
 
     def allocate_tiles(self, count: int) -> List[int]:
         """Allocate multiple tiles at once."""
         if count > self.available_tiles():
-            raise RuntimeError(f"Requested {count} tiles but only {self.available_tiles()} available")
+            raise ACRTileError(
+                f"Requested {count} tiles but only {self.available_tiles()} available"
+            )
 
         allocated = []
         for _ in range(count):
@@ -69,12 +72,13 @@ class DeviceManager:
 
     def free_tile(self, tile_id: int):
         """Release a previously allocated tile."""
-        if tile_id in self.tiles:
-            if self.tiles[tile_id]["allocated"]:
-                self.tiles[tile_id]["allocated"] = False
-                self.stats["total_deallocations"] += 1
-            else:
-                raise ValueError(f"Tile {tile_id} is not currently allocated")
+        if tile_id not in self.tiles:
+            raise ACRTileError(f"Invalid tile_id: {tile_id}")
+        if self.tiles[tile_id]["allocated"]:
+            self.tiles[tile_id]["allocated"] = False
+            self.stats["total_deallocations"] += 1
+        else:
+            raise ACRTileError(f"Tile {tile_id} is not currently allocated")
 
     def free_all_tiles(self):
         """Release all allocated tiles."""
@@ -85,13 +89,13 @@ class DeviceManager:
     def get_tile(self, tile_id: int) -> AnalogCrossbar2D:
         """Get the crossbar object for a specific tile."""
         if tile_id not in self.tiles:
-            raise ValueError(f"Invalid tile_id: {tile_id}")
+            raise ACRTileError(f"Invalid tile_id: {tile_id}")
         return self.tiles[tile_id]["crossbar"]
 
     def get_tile_info(self, tile_id: int) -> dict:
         """Get metadata for a specific tile."""
         if tile_id not in self.tiles:
-            raise ValueError(f"Invalid tile_id: {tile_id}")
+            raise ACRTileError(f"Invalid tile_id: {tile_id}")
         info = self.tiles[tile_id].copy()
         info.pop("crossbar")  # Don't include the actual crossbar object
         return info

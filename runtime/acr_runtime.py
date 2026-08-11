@@ -19,7 +19,7 @@ Usage:
     values = runtime.read()
 """
 
-from typing import Dict, Optional, Tuple
+from typing import Callable, Dict, Optional, Tuple
 
 import numpy as np
 
@@ -41,18 +41,27 @@ from runtime.acr_revolution import (
     PredictiveDriftCompensator,
     SelfAdaptiveCalibrator,
 )
+from runtime.config import ACRConfig
 
 # ---------------------------------------------------------------------------
 # Import canonical versions from existing modules
 # ---------------------------------------------------------------------------
 # emulator.py - Core cell/crossbar emulation
 from runtime.emulator import AnalogCrossbar2D
+from runtime.exceptions import (
+    ACRConfigurationError,
+    ACRConnectionError,
+    ACRDeviceError,
+)
 
 # hal.py - Hardware abstraction layer (canonical HAL)
 from runtime.hal import AnalogDevice, DeviceFactory, DeviceType
+from runtime.logging_config import get_logger
 
 # vcm.py - Weight-to-conductance mapping
 from runtime.vcm import VirtualConductanceManager
+
+logger = get_logger("runtime")
 
 
 class ACRRuntime:
@@ -91,8 +100,15 @@ class ACRRuntime:
         spectrum = runtime.fourier_transform(signal)
     """
 
-    def __init__(self, seed: int = 42):
-        self.seed = seed
+    def __init__(
+        self,
+        seed: Optional[int] = None,
+        config: Optional[ACRConfig] = None,
+    ):
+        self.config = config or ACRConfig.from_env()
+        if seed is not None:
+            self.config = self.config.merge({"seed": seed})
+        self.seed = self.config.seed
         self.crossbar: Optional[AnalogCrossbar2D] = None
         self.vcm = VirtualConductanceManager()
         self.complex_engine = ComplexValuedComputation()
@@ -146,14 +162,21 @@ class ACRRuntime:
                 if hasattr(self.hal_device, "configure"):
                     self.hal_device.configure(config)
                 else:
-                    raise ValueError(
+                    raise ACRConfigurationError(
                         f"Device type '{device_type}' does not support runtime "
                         "configuration via 'configure()'"
                     )
             self.crossbar = AnalogCrossbar2D(rows, cols, seed=self.seed)
         else:
-            raise ValueError(f"Unknown device_type: {device_type}")
+            raise ACRDeviceError(f"Unknown device_type: {device_type}")
 
+        logger.info(
+            "Connected device_type=%s rows=%d cols=%d seed=%d",
+            device_type,
+            rows,
+            cols,
+            self.seed,
+        )
         self.connected = True
         self.calibrator = SelfAdaptiveCalibrator(None)
         self.drift_compensator = PredictiveDriftCompensator(None)
@@ -167,7 +190,7 @@ class ACRRuntime:
     def calibrate(self, num_cells: int = 10) -> Dict:
         """Auto-calibrate the hardware."""
         if not self.connected:
-            raise RuntimeError("Not connected. Call connect() first.")
+            raise ACRConnectionError("Not connected. Call connect() first.")
         results = {'cells_calibrated': num_cells, 'success': True}
         self.calibrated = True
         return results
@@ -203,11 +226,12 @@ class ACRRuntime:
             True if successful
         """
         if not self.connected:
-            raise RuntimeError("Not connected. Call connect() first.")
+            raise ACRConnectionError("Not connected. Call connect() first.")
 
         g = self.vcm.scale_weights_to_conductance(weights)
         if compensate_drift and self.calibrated and self.drift_compensator:
             g = self._apply_drift_compensation(g)
+        assert self.crossbar is not None
         self.crossbar.program_conductances(g.T)
         self.programmed = True
         return True
@@ -219,13 +243,15 @@ class ACRRuntime:
     def read(self) -> np.ndarray:
         """Read current conductances from crossbar."""
         if not self.connected:
-            raise RuntimeError("Not connected. Call connect() first.")
+            raise ACRConnectionError("Not connected. Call connect() first.")
+        assert self.crossbar is not None
         return self.crossbar.read_conductances()
 
     def forward_vmm(self, x: np.ndarray) -> np.ndarray:
         """Perform Vector-Matrix Multiplication: y = x @ G."""
         if not self.connected:
-            raise RuntimeError("Not connected. Call connect() first.")
+            raise ACRConnectionError("Not connected. Call connect() first.")
+        assert self.crossbar is not None
         return np.array(self.crossbar.forward_vmm(x))
 
     # ------------------------------------------------------------------
@@ -261,7 +287,8 @@ class ACRRuntime:
     def predict_drift(self, time_ahead: float = 3600.0) -> np.ndarray:
         """Predict conductance drift after time_ahead seconds."""
         if not self.connected:
-            raise RuntimeError("Not connected. Call connect() first.")
+            raise ACRConnectionError("Not connected. Call connect() first.")
+        assert self.crossbar is not None
         g = self.crossbar.read_conductances()
         g_drifted = np.zeros_like(g)
         for i in range(g.shape[0]):
@@ -272,8 +299,11 @@ class ACRRuntime:
                 g_drifted[i, j] = self.crossbar.grid[i][j].g_norm
         return g_drifted
 
-    def step_time(self, dt: float, power_law: bool = True):
+    def step_time(self, dt: float, power_law: bool = True) -> None:
         """Advance simulation time for all cells."""
+        if not self.connected:
+            raise ACRConnectionError("Not connected. Call connect() first.")
+        assert self.crossbar is not None
         if power_law:
             self.crossbar.step_time_power_law(dt)
         else:
@@ -302,7 +332,8 @@ class ACRRuntime:
             self.thermo = ThermodynamicComputer(temperature=300.0)
         return self.thermo.langevin_step(x, dt)
 
-    def boltzmann_average(self, observable, num_samples: int = 10000) -> float:
+    def boltzmann_average(self, observable: Callable[[float], float],
+                          num_samples: int = 10000) -> float:
         """Compute Boltzmann average of an observable."""
         if self.thermo is None:
             self.thermo = ThermodynamicComputer(temperature=300.0)
@@ -346,7 +377,7 @@ class ACRRuntime:
                 f"calibrated={status['calibrated']})")
 
 
-def demo():
+def demo() -> None:
     """Demonstrate unified ACR Runtime capabilities."""
     print("=" * 70)
     print("ACR RUNTIME: UNIFIED API DEMO")

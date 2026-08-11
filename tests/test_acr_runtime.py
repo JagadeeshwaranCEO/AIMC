@@ -298,8 +298,8 @@ def test_re_exports():
 
 def test_device_type_enum():
     print("\n--- Device Type Enum Tests ---")
-    from runtime.hal import DeviceType as HALDeviceType
     from runtime.acr_revolution import DeviceType as RevolutionDeviceType
+    from runtime.hal import DeviceType as HALDeviceType
     results.record("HAL DeviceType has RRAM",
                    HALDeviceType.RRAM.value == 'rram')
     results.record("HAL DeviceType has PCM",

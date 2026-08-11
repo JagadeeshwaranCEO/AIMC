@@ -82,6 +82,7 @@ class RRAMDevice(AnalogDevice):
         self.rows = rows
         self.cols = cols
         rng = np.random.RandomState(seed)
+        self.rng = rng
 
         self.conductances = rng.uniform(0.2, 0.8, (rows, cols))
         self.gamma_up = rng.uniform(0.6, 1.8, (rows, cols))
@@ -93,11 +94,11 @@ class RRAMDevice(AnalogDevice):
     def read(self, row: int, col: int, add_noise: bool = True) -> float:
         val = self.conductances[row, col]
         if add_noise:
-            val += np.random.randn() * self.noise_std[row, col]
+            val +=         self.rng.randn() * self.noise_std[row, col]
         return np.clip(val, 0.0, 1.0)
 
     def write(self, row: int, col: int, target: float) -> float:
-        noise = np.random.randn() * 0.02
+        noise =         self.rng.randn() * 0.02
         self.conductances[row, col] = np.clip(target + noise, 0.0, 1.0)
         return self.conductances[row, col]
 
@@ -107,7 +108,7 @@ class RRAMDevice(AnalogDevice):
         else:
             delta = -0.05 * strength * (self.conductances[row, col] ** self.gamma_down[row, col])
 
-        noise = np.random.randn() * 0.02 * abs(delta)
+        noise =         self.rng.randn() * 0.02 * abs(delta)
         self.conductances[row, col] = np.clip(self.conductances[row, col] + delta + noise, 0.0, 1.0)
         return delta
 
@@ -140,6 +141,7 @@ class PCMDevice(AnalogDevice):
         self.rows = rows
         self.cols = cols
         rng = np.random.RandomState(seed)
+        self.rng = rng
 
         self.conductances = rng.uniform(0.2, 0.8, (rows, cols))
         self.gamma_up = rng.uniform(0.8, 1.5, (rows, cols))
@@ -152,11 +154,11 @@ class PCMDevice(AnalogDevice):
     def read(self, row: int, col: int, add_noise: bool = True) -> float:
         val = self.conductances[row, col]
         if add_noise:
-            val += np.random.randn() * self.noise_std[row, col]
+            val +=         self.rng.randn() * self.noise_std[row, col]
         return np.clip(val, 0.0, 1.0)
 
     def write(self, row: int, col: int, target: float) -> float:
-        noise = np.random.randn() * 0.03
+        noise =         self.rng.randn() * 0.03
         self.conductances[row, col] = np.clip(target + noise, 0.0, 1.0)
         self.G0[row, col] = self.conductances[row, col]
         return self.conductances[row, col]
@@ -167,7 +169,7 @@ class PCMDevice(AnalogDevice):
         else:
             delta = -0.04 * strength * (self.conductances[row, col] ** self.gamma_down[row, col])
 
-        noise = np.random.randn() * 0.03 * abs(delta)
+        noise =         self.rng.randn() * 0.03 * abs(delta)
         self.conductances[row, col] = np.clip(self.conductances[row, col] + delta + noise, 0.0, 1.0)
         return delta
 
@@ -201,6 +203,7 @@ class FeFETDevice(AnalogDevice):
         self.rows = rows
         self.cols = cols
         rng = np.random.RandomState(seed)
+        self.rng = rng
 
         self.conductances = rng.uniform(0.2, 0.8, (rows, cols))
         self.gamma_up = rng.uniform(0.5, 1.2, (rows, cols))
@@ -212,11 +215,11 @@ class FeFETDevice(AnalogDevice):
     def read(self, row: int, col: int, add_noise: bool = True) -> float:
         val = self.conductances[row, col]
         if add_noise:
-            val += np.random.randn() * self.noise_std[row, col]
+            val +=         self.rng.randn() * self.noise_std[row, col]
         return np.clip(val, 0.0, 1.0)
 
     def write(self, row: int, col: int, target: float) -> float:
-        noise = np.random.randn() * 0.01
+        noise =         self.rng.randn() * 0.01
         self.conductances[row, col] = np.clip(target + noise, 0.0, 1.0)
         return self.conductances[row, col]
 
@@ -226,7 +229,7 @@ class FeFETDevice(AnalogDevice):
         else:
             delta = -0.06 * strength * (self.conductances[row, col] ** self.gamma_down[row, col])
 
-        noise = np.random.randn() * 0.01 * abs(delta)
+        noise =         self.rng.randn() * 0.01 * abs(delta)
         self.conductances[row, col] = np.clip(self.conductances[row, col] + delta + noise, 0.0, 1.0)
         return delta
 

@@ -48,5 +48,10 @@ def main():
     print("\nALL PULSE COMPILER TESTS PASSED")
 
 
+def test_pulse_compiler_contract():
+    """pytest-collectible wrapper — CI coverage step runs this file under pytest."""
+    main()
+
+
 if __name__ == "__main__":
     main()

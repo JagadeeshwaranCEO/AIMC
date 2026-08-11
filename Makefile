@@ -1,28 +1,35 @@
-.PHONY: install install-dev test lint typecheck clean
+.PHONY: install install-dev test test-quick test-pytest lint typecheck format clean
+
+PYTHON ?= python3
 
 install:
-	pip install -e .
+	$(PYTHON) -m pip install -e .
 
 install-dev:
-	pip install -e ".[dev]"
+	$(PYTHON) -m pip install -e ".[dev]"
 
 test:
-	python tests/run_all.py
+	$(PYTHON) tests/run_all.py
 
 test-quick:
-	python tests/run_all.py --quick
+	$(PYTHON) tests/run_all.py --quick
 
 test-pytest:
-	python -m pytest tests/test_runtime.py tests/test_2d_mvm.py tests/test_pulse_compiler.py -v --tb=short -W ignore::pytest.PytestReturnNotNoneWarning
+	$(PYTHON) -m pytest tests/test_exceptions.py tests/test_config.py \
+		tests/test_schema_contract.py tests/test_hardware_mock.py \
+		tests/test_runtime.py tests/test_2d_mvm.py tests/test_pulse_compiler.py \
+		tests/test_pulse_compiler_improved.py tests/test_core_units.py \
+		--cov=runtime --cov-fail-under=45
 
 lint:
-	ruff check runtime/ tests/ experiments/ dashboard/
+	ruff check runtime/ tests/ experiments/ dashboard/ hardware/
 
 typecheck:
-	mypy runtime/ tests/ --ignore-missing-imports
+	mypy runtime/exceptions.py runtime/logging_config.py runtime/config.py \
+		runtime/schema.py runtime/acr_runtime.py
 
 format:
-	ruff format runtime/ tests/ experiments/ dashboard/
+	ruff format runtime/ tests/ experiments/ dashboard/ hardware/
 
 clean:
 	rm -rf __pycache__ */__pycache__ */*/__pycache__

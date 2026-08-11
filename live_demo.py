@@ -66,6 +66,7 @@ def main():
         from runtime.acr_runtime import ACRRuntime
         from runtime.compensation_tick import CompensationTickCoprocessor, TickConfig
         from runtime.emulator import AnalogCrossbar2D
+        from runtime.exceptions import ACRConfigurationError
         from runtime.pulse_compiler import compile_pulse
     except Exception as e:
         print(f"\n[FATAL] Could not import ACR runtime: {e}", file=sys.stderr)
@@ -125,8 +126,8 @@ def main():
         try:
             runtime.connect(rows=ROWS, cols=COLS, device_type="pcm", config={"dummy": 1})
             return "no error raised (unexpected)"
-        except ValueError as ve:
-            return f"guarded correctly: {ve}"
+        except ACRConfigurationError as ce:
+            return f"guarded correctly: {ce}"
     guard_result = run_step("configure() guard check (Finding 2 regression test)", _configure_guard_check)
     if guard_result:
         print(f"    {guard_result}")
