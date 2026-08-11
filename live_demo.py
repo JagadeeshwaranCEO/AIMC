@@ -94,7 +94,7 @@ def main():
         weights = np.random.default_rng(SEED).uniform(-1, 1, size=(ROWS, COLS))
         runtime.program(weights)
         return weights
-    weights = run_step("program(weights)", _program)
+    _ = run_step("program(weights)", _program)
 
     # --- Step 4: read ---
     def _read():
@@ -128,7 +128,9 @@ def main():
             return "no error raised (unexpected)"
         except ACRConfigurationError as ce:
             return f"guarded correctly: {ce}"
-    guard_result = run_step("configure() guard check (Finding 2 regression test)", _configure_guard_check)
+    guard_result = run_step(
+        "configure() guard check (Finding 2 regression test)", _configure_guard_check
+    )
     if guard_result:
         print(f"    {guard_result}")
 
@@ -137,6 +139,7 @@ def main():
     # no rigged baseline. 4 targets x 5 seeds = 20 cells.
     def _calibration_comparison():
         import numpy as np
+
         from runtime.closed_loop import closed_loop_program
         from runtime.emulator import AnalogCell
         from runtime.profiler import DeviceProfiler

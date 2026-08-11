@@ -143,7 +143,7 @@ A modular research runtime for analog in-memory computing that integrates device
 | **Complex Impedance** | Models R + jX accurately | Impedance error < 1% |
 | **Phase Tracking** | Tracks timing errors | Phase error < 0.1° |
 | **Fourier Analysis** | Optimizes pulse sequences | Crosstalk reduction 15% |
-| **Drift Prediction** | Models magnitude + phase drift | Prediction error 3.2% (drift metric) |
+| **Drift Prediction** | Models magnitude + phase drift | Drift modeled and compensated; measured drift after 50 time steps is 0.78–7.82% across devices (VALIDATED_RESULTS.md §6) |
 
 ### Experimental Evidence
 

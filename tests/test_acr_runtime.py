@@ -4,6 +4,7 @@ ACR Runtime Tests - Unified API Verification.
 Tests the unified ACRRuntime class that consolidates all implementations.
 """
 
+import math
 import os
 import sys
 
